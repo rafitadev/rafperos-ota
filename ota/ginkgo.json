@@ -1,12 +1,12 @@
 {
   "rom": "RafperOS",
   "device": "ginkgo",
-  "version": "4.0",
-  "build_id": "exemplo",
-  "timestamp": 1,
-  "filename": "RafperOS-4.0-ginkgo.zip",
-  "size": 0,
-  "sha256": "",
-  "url": "https://drive.google.com/file/d/COLOQUE_O_ID_DO_ARQUIVO_AQUI/view?usp=sharing",
-  "changelog": "Exemplo. Rode tools/make_ota_json.py para gerar este arquivo de verdade."
+  "version": "4.0.1-teste",
+  "build_id": "20261205",
+  "timestamp": 1796511056,
+  "filename": "RafperOS-4.0.1-teste.zip",
+  "size": 514,
+  "sha256": "18614941e9f365baa833730556f9f485b62f1a4b70c9d4f003b9aeb7a4f6bf59",
+  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/RafperOS-4.0.1-teste.zip",
+  "changelog": "Olá! 👋\nEsta é uma atualização de teste do RafperOS. Ela só mostra uma mensagem no recovery e não altera nada no sistema."
 }
