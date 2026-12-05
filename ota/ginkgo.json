@@ -1,0 +1,12 @@
+{
+  "rom": "RafperOS",
+  "device": "ginkgo",
+  "version": "4.0",
+  "build_id": "exemplo",
+  "timestamp": 1,
+  "filename": "RafperOS-4.0-ginkgo.zip",
+  "size": 0,
+  "sha256": "",
+  "url": "https://drive.google.com/file/d/COLOQUE_O_ID_DO_ARQUIVO_AQUI/view?usp=sharing",
+  "changelog": "Exemplo. Rode tools/make_ota_json.py para gerar este arquivo de verdade."
+}

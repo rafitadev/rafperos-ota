@@ -1,0 +1,86 @@
+#!/sbin/sh
+# Instalador (TWRP/OrangeFox) do RafperOS Updater.
+# Só troca o app de atualização: remove o Updater antigo da Xiaomi e coloca o RafperOSUpdater.
+# Não mexe no resto da ROM.
+
+OUTFD=$2
+ZIPFILE=$3
+
+ui_print() {
+  echo -e "ui_print $1\nui_print" >> /proc/self/fd/$OUTFD
+}
+
+abort() {
+  ui_print " "
+  ui_print "ERRO: $1"
+  ui_print " "
+  exit 1
+}
+
+ui_print " "
+ui_print "================================"
+ui_print "   RafperOS Updater - instalador"
+ui_print "================================"
+
+TMP=/tmp/rafperos_updater_inst
+rm -rf "$TMP"
+mkdir -p "$TMP"
+unzip -o "$ZIPFILE" 'files/*' -d "$TMP" >&2 || abort "nao consegui extrair o zip"
+
+# ---- monta as partições
+ui_print "- Montando particoes"
+for p in /system /system_root /system_ext /product; do
+  mount "$p" 2>/dev/null
+  mount -o rw,remount "$p" 2>/dev/null
+  mount -o rw,remount "$p" "$p" 2>/dev/null
+done
+
+SYS=/system
+[ -f /system/system/build.prop ] && SYS=/system/system
+[ -f "$SYS/build.prop" ] || abort "nao achei o /system (build.prop). Monte o system no recovery e tente de novo."
+
+touch "$SYS/.rafperos_rw_test" 2>/dev/null || abort "system esta somente leitura. Desbloqueie/remonte como leitura e escrita."
+rm -f "$SYS/.rafperos_rw_test"
+
+# ---- remove o Updater antigo (Xiaomi/HyperOS)
+ui_print "- Removendo Updater antigo"
+for base in "$SYS/priv-app" "$SYS/app" "$SYS/system_ext/priv-app" "$SYS/product/priv-app" \
+            "$SYS/product/app" /system_ext/priv-app /product/priv-app /product/app; do
+  for name in Updater MiuiUpdater; do
+    if [ -d "$base/$name" ]; then
+      rm -rf "$base/$name"
+      ui_print "  removido: $base/$name"
+    fi
+  done
+done
+
+# ---- instala o RafperOSUpdater
+ui_print "- Instalando RafperOSUpdater"
+DEST="$SYS/priv-app/RafperOSUpdater"
+rm -rf "$DEST"
+mkdir -p "$DEST" || abort "nao consegui criar $DEST"
+cp "$TMP/files/RafperOSUpdater.apk" "$DEST/RafperOSUpdater.apk" || abort "falha ao copiar o apk"
+chmod 755 "$DEST"
+chmod 644 "$DEST/RafperOSUpdater.apk"
+chown 0:0 "$DEST" "$DEST/RafperOSUpdater.apk" 2>/dev/null
+
+PERM_DIR="$SYS/etc/permissions"
+mkdir -p "$PERM_DIR"
+cp "$TMP/files/privapp-permissions-rafperos-updater.xml" "$PERM_DIR/privapp-permissions-rafperos-updater.xml" \
+  || abort "falha ao copiar o xml de permissoes"
+chmod 644 "$PERM_DIR/privapp-permissions-rafperos-updater.xml"
+chown 0:0 "$PERM_DIR/privapp-permissions-rafperos-updater.xml" 2>/dev/null
+
+if command -v chcon >/dev/null 2>&1; then
+  chcon -R u:object_r:system_file:s0 "$DEST" 2>/dev/null
+  chcon u:object_r:system_file:s0 "$PERM_DIR/privapp-permissions-rafperos-updater.xml" 2>/dev/null
+fi
+
+sync
+rm -rf "$TMP"
+
+ui_print " "
+ui_print "Pronto! Reinicie o sistema."
+ui_print "Dica: limpe o cache/dalvik se o app nao aparecer."
+ui_print " "
+exit 0
