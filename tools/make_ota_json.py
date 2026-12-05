@@ -5,13 +5,12 @@ Uso:
   python3 tools/make_ota_json.py RafperOS-4.1-ginkgo.zip "https://drive.google.com/file/d/ID/view?usp=sharing" 4.1 \
       --changelog "- Corrigido X\n- Novo Y" [--out ota/ginkgo.json] [--device ginkgo]
 
-Depois dê commit/push do JSON. O app vê a atualização assim que o timestamp for maior
-que o do sistema instalado.
+Depois dê commit/push do JSON. O Updater mostra a atualização quando a "version" do JSON
+for diferente da versão instalada.
 
-IMPORTANTE: coloque no build.prop da MESMA ROM:
-  ro.rafperos.build_timestamp=<timestamp impresso aqui>
-  ro.rafperos.version=<versão>
-Assim, depois de instalar, o app sabe que já está atualizado.
+IMPORTANTE: na MESMA ROM, o build.prop precisa ter a versão igual à do JSON:
+  ro.mi.os.version.incremental=<versão>   (ou ro.build.version.incremental)
+Assim, depois de instalar, o Updater sabe que já está atualizado.
 """
 import argparse, hashlib, json, os, sys, time
 
@@ -33,9 +32,11 @@ def main():
         sys.exit("zip não encontrado: " + a.zip)
 
     h = hashlib.sha256()
+    m5 = hashlib.md5()
     with open(a.zip, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
+            m5.update(chunk)
 
     changelog = a.changelog.replace("\\n", "\n")
     if a.changelog_file:
@@ -50,6 +51,7 @@ def main():
         "filename": os.path.basename(a.zip),
         "size": os.path.getsize(a.zip),
         "sha256": h.hexdigest(),
+        "md5": m5.hexdigest(),
         "url": a.url,
         "changelog": changelog,
     }
@@ -60,8 +62,7 @@ def main():
 
     print("Gerado:", a.out)
     print("\nColoque no build.prop da ROM:")
-    print("  ro.rafperos.build_timestamp=%d" % a.timestamp)
-    print("  ro.rafperos.version=%s" % a.version)
+    print("  ro.mi.os.version.incremental=%s" % a.version)
 
 
 if __name__ == "__main__":
