@@ -1,13 +1,13 @@
 {
   "rom": "RafperOS",
   "device": "ginkgo",
-  "version": "4.0.1-teste",
-  "build_id": "20261205",
-  "timestamp": 1796511056,
-  "filename": "RafperOS-4.0.1-teste.zip",
-  "size": 514,
-  "sha256": "18614941e9f365baa833730556f9f485b62f1a4b70c9d4f003b9aeb7a4f6bf59",
-  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/RafperOS-4.0.1-teste.zip",
-  "changelog": "Olá! 👋\nEsta é uma atualização de teste do RafperOS. Ela só mostra uma mensagem no recovery e não altera nada no sistema.",
-  "md5": "2322beaeef8446a5e877eb0b7c0f5c5d"
+  "version": "4.0.2-test",
+  "build_id": "20261206",
+  "timestamp": 1796515323,
+  "filename": "RafperOS-4.0.2-test.zip",
+  "size": 593,
+  "sha256": "d6ae87bdf220ec289e2a24f54db08657f25f39445703fa124407b4b76caf42a3",
+  "md5": "2511337ebc1dfcae4bdc2fb3bcb46e62",
+  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/RafperOS-4.0.2-test.zip",
+  "changelog": "Hi! 👋\nThis is a RafperOS test update. It only shows a message in recovery and does not change anything on your system."
 }
