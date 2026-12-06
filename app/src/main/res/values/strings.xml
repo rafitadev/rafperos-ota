@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Atualizador RafperOS</string>
-    <string name="settings">Configurações</string>
-    <!-- Endereço do JSON de OTA no seu GitHub. Pode ser trocado em Configurações dentro do app. -->
-    <string name="default_ota_url">https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/ginkgo.json</string>
-</resources>

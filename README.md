@@ -38,18 +38,25 @@ ota/
   assets/rafperos-banner.png   <- banner image (1280x720 PNG)
   files/<version>/<zip>        <- small test zips hosted in the repo (see "Hosting the ROM zip")
 tools/make_ota_json.py         <- generates ota/<device>.json from a ROM zip
-app/, installer/               <- standalone Java updater app (alternative, see "Releases and CI")
-.github/workflows/             <- build.yml (Java app) and release-assets.yml (publishes Updater zips)
+updater/                       <- the patched Updater, exactly what gets flashed (version in CHANGELOG.md)
+  META-INF/.../update-binary   <-   flash script (installs the files below, edits build.prop)
+  files/Updater.apk            <-   patched stock HyperOS Updater (reads ota/ginkgo.json)
+  files/*.xml                  <-   privapp + hidden-API allowlists
+  CHANGELOG.md                 <-   release notes (used as the GitHub Release text)
+.github/workflows/
+  release-updater.yml          <- builds the flashable zip from updater/ and publishes the release
 ```
 
-The patched Updater itself (`Fix_Updater_Privapp_RafperOS_vNN.zip`) is **not** stored in `main`;
-download it from the [**Releases**](../../releases) tab (tags `updater-vNN`).
+Ready-made flashable zips are in the [**Releases**](../../releases) tab (tags `updater-vNN`).
+The old standalone Java app was removed from `main`; it is still available at the tag
+[`legacy-java-app`](../../tree/legacy-java-app).
 
 ---
 
 ## 1. Install the Updater on a device
 
-1. Download `Fix_Updater_Privapp_RafperOS_vNN.zip` from the latest `updater-v*` release.
+1. Download `Fix_Updater_Privapp_RafperOS_vNN.zip` from the latest `updater-v*` release
+   (or zip the `META-INF` and `files` folders of `updater/` yourself).
 2. Boot into **TWRP / OrangeFox**.
 3. Flash the zip (Install → select the zip → swipe). Flashing over an older version is fine.
 4. Reboot to system and open the **Updater** (Settings → About phone → the HyperOS version entry). It checks as soon as it opens.
@@ -204,8 +211,8 @@ git add ota/lavender.json && git commit -m "Add lavender" && git push
 (for example `uber-apk-signer`), plus your own keystore:
 
 ```bash
-# 1. decompile the APK that is inside the Fix_Updater zip (files/Updater.apk)
-java -jar apktool.jar d -f -o upd Updater.apk
+# 1. decompile the APK from this repo (updater/files/Updater.apk)
+java -jar apktool.jar d -f -o upd updater/files/Updater.apk
 
 # 2. swap the JSON name in every place it appears (3 occurrences)
 grep -rl "ota/ginkgo.json" upd/smali | xargs sed -i 's#/ota/ginkgo\.json#/ota/lavender.json#g'
@@ -215,7 +222,8 @@ java -jar apktool.jar b -o Updater_unsigned.apk upd
 java -jar uber-apk-signer.jar -a Updater_unsigned.apk -o signed \
      --ks my.jks --ksAlias my_alias --ksPass '***' --ksKeyPass '***' --allowResign
 
-# 4. replace files/Updater.apk inside the Fix_Updater zip with signed/*-aligned-signed.apk and flash it
+# 4. copy the signed APK over updater/files/Updater.apk, then flash it (or publish a release, see section 8)
+cp signed/Updater_unsigned-aligned-signed.apk updater/files/Updater.apk
 ```
 
 If you also moved the repository (a fork), replace `rafitadev/rafperos-ota` the same way.
@@ -247,11 +255,20 @@ If you also moved the repository (a fork), replace `rafitadev/rafperos-ota` the 
 
 ## 8. Releases and CI
 
-- **`updater-vNN` releases** contain the flashable `Fix_Updater_Privapp_RafperOS_vNN.zip` and the standalone patched APK.
-  The workflow `release-assets.yml` attaches files from a branch to an existing release (Actions → *Attach files to a release*).
-- **`v1.0-buildN` releases** are produced by `build.yml` on every push to `main` that is not only `ota/**` or `*.md` files: they hold
-  the standalone Java updater app (`RafperOSUpdater.apk` + installer zip). That app is an alternative to the patched
-  stock Updater and is not required for the flow described above.
+To publish a new Updater build:
+
+1. Replace the files in `updater/` (new `files/Updater.apk`, edited `update-binary`, ...) and add the new version on top of
+   `updater/CHANGELOG.md` (that file becomes the release text).
+2. Commit, then tag and push:
+
+   ```bash
+   git tag updater-v15 && git push origin updater-v15
+   ```
+3. The workflow `release-updater.yml` builds `Fix_Updater_Privapp_RafperOS_v15.zip` (plus `Updater-RafperOS-v15.apk` and
+   `SHA256SUMS.txt`), creates the GitHub Release and marks it as **Latest**.
+
+To test without publishing, run the workflow by hand (Actions → *Build and release the Updater zip* → Run workflow):
+it builds the zip and keeps it as a workflow artifact only.
 
 ## 9. Security
 

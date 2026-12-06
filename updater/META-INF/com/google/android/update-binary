@@ -1,0 +1,98 @@
+#!/sbin/sh
+# Fix_Updater_Privapp_RafperOS v14
+# - v14: pula o passo uncrypt (RecoverySystem.processPackage) que reescreve o zip baixado e o TWRP via como corrompido; mantem o reparo/MD5 do v13
+# - v10: o v9 falhava porque o hidden API bloqueava IRecoverySystem.setupBcb (NoSuchMethodError). Agora o BCB e gravado pela interface (se liberada) ou por transacao direta no binder recovery; allowlist de hidden API em <product>/etc/sysconfig
+# - v9: o botao de instalar grava o comando no BCB (--update_package=<zip>, via IRecoverySystem.setupBcb) e reinicia no recovery; o OrangeFox le o BCB (o /cache dele e uma particao real, que o Android nao monta). Remove as sobras do v8
+# - v8: botao de instalar grava /cache/recovery/openrecoveryscript (install <zip>) e reinicia no TWRP; zip pequeno e copiado para o cache; destrava o gate canRecovery (/cache); logs RafRecovery na tag Updater2
+# - instala o Updater-RafperOS.apk em <product>/app/Updater
+# - cria a allowlist privapp do com.android.updater (corrige o crash do system_server)
+# - v7: banner carrega sempre que o JSON traz HeadImages (sem depender das condicoes internas)
+# - v6: banner no topo (HeadImages + FileMirror.headimage, claro e escuro)
+# - v5: cards de changelog estilo stock (banner/icons/cards repassados do ginkgo.json)
+# - v4: botao de baixar na tela principal (RafOta agora envia IncrementRom, igual a stock)
+# - v3: job de checagem em segundo plano a cada 30 min (era 19h)
+# - v2: Updater.apk patchado (usesNonSdkApi + try/catch nas APIs MIUI ocultas) -> corrige crash do UpdateService
+# - ro.control_privapp_permissions=log (rede de seguranca: app novo sem allowlist nao derruba mais o boot)
+
+OUTFD="$2"
+ZIPFILE="$3"
+TMP=/tmp/rafper_updater
+
+ui_print() { printf 'ui_print %s\nui_print\n' "$1" > "/proc/self/fd/$OUTFD"; }
+abort() { ui_print "ERRO: $1"; exit 1; }
+setctx() { chcon u:object_r:system_file:s0 "$@" 2>/dev/null; }
+
+ui_print " "
+ui_print "=== Fix Updater privapp + crash fix + check 30min + botao + cards + banner + instalar no recovery via BCB + check de MD5 (RafperOS) v14 ==="
+
+rm -rf "$TMP"; mkdir -p "$TMP"
+unzip -o "$ZIPFILE" 'files/*' -d "$TMP" >/dev/null 2>&1 || abort "falha ao extrair o zip"
+
+# --- montar particoes ---
+if [ -z "$RAFPER_TEST" ]; then
+  for p in /system_root /system /product /system_ext; do
+    grep -q " $p " /proc/mounts 2>/dev/null || mount "$p" 2>/dev/null
+    mount -o rw,remount "$p" 2>/dev/null
+  done
+fi
+
+# --- achar /product gravavel ---
+PROD=""
+for d in ${RAFPER_PROD_CAND:-/product /system_root/product /system/product /system/system/product /mnt/system/product}; do
+  [ -d "$d/etc/permissions" ] || continue
+  if touch "$d/etc/permissions/.rafper_rw" 2>/dev/null; then
+    rm -f "$d/etc/permissions/.rafper_rw"
+    PROD="$d"
+    break
+  fi
+done
+[ -n "$PROD" ] || abort "/product nao encontrado ou somente leitura"
+ui_print "product: $PROD"
+
+# --- 1) APK ---
+mkdir -p "$PROD/app/Updater" || abort "mkdir app/Updater"
+rm -rf "$PROD/app/Updater/oat"
+cp "$TMP/files/Updater.apk" "$PROD/app/Updater/Updater.apk" || abort "copiar Updater.apk"
+chmod 755 "$PROD/app/Updater"
+chmod 644 "$PROD/app/Updater/Updater.apk"
+chown 0:0 "$PROD/app/Updater" "$PROD/app/Updater/Updater.apk" 2>/dev/null
+setctx "$PROD/app/Updater" "$PROD/app/Updater/Updater.apk"
+ui_print "ok: Updater.apk instalado"
+
+# --- 2) allowlist ---
+XML="$PROD/etc/permissions/privapp-permissions-updater-rafperos.xml"
+cp "$TMP/files/privapp-permissions-updater-rafperos.xml" "$XML" || abort "copiar allowlist"
+chmod 644 "$XML"
+chown 0:0 "$XML" 2>/dev/null
+setctx "$XML"
+ui_print "ok: allowlist criada"
+
+# --- 2b) allowlist de hidden API (sysconfig) ---
+mkdir -p "$PROD/etc/sysconfig" || abort "mkdir etc/sysconfig"
+HX="$PROD/etc/sysconfig/hiddenapi-package-whitelist-rafperos-updater.xml"
+cp "$TMP/files/hiddenapi-package-whitelist-rafperos-updater.xml" "$HX" || abort "copiar allowlist hidden api"
+chmod 644 "$HX"
+chown 0:0 "$HX" 2>/dev/null
+setctx "$HX"
+ui_print "ok: allowlist hidden api criada"
+
+# --- 3) build.prop (modo log) ---
+BP=""
+for f in ${RAFPER_BP_CAND:-/system_root/system/build.prop /system/system/build.prop /system/build.prop}; do
+  if [ -f "$f" ] && grep -q '^ro.build.version.release' "$f"; then BP="$f"; break; fi
+done
+if [ -n "$BP" ]; then
+  [ -f "$BP.rafper.bak" ] || cp -p "$BP" "$BP.rafper.bak"
+  if grep -q '^ro.control_privapp_permissions=' "$BP"; then
+    sed -i 's/^ro.control_privapp_permissions=.*/ro.control_privapp_permissions=log/' "$BP"
+  else
+    printf '\nro.control_privapp_permissions=log\n' >> "$BP"
+  fi
+  ui_print "ok: $BP (privapp=log, backup .rafper.bak)"
+else
+  ui_print "aviso: build.prop do system nao encontrado, pulei o modo log"
+fi
+
+sync
+ui_print "Pronto. Reinicie o sistema."
+exit 0
