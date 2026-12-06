@@ -1,6 +1,6 @@
 {
   "banner": {
-    "image": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/assets/rafperos-banner.png"
+    "headimage": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/assets/"
   },
   "cards": {
     "Highlights": [
@@ -26,5 +26,9 @@
         "list": 1
       }
     ]
+  },
+  "head_images": {
+    "LogHeadImage": "rafperos-banner.png",
+    "LogDarkHeadImage": "rafperos-banner.png"
   }
 }

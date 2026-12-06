@@ -59,7 +59,7 @@ def main():
     if a.cards_file:
         with open(a.cards_file, encoding="utf-8") as cf:
             extra = json.load(cf)
-        for k in ("banner", "icons", "cards"):
+        for k in ("banner", "head_images", "icons", "cards"):
             if k in extra:
                 data[k] = extra[k]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
