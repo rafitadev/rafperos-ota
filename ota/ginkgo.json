@@ -1,15 +1,15 @@
 {
   "rom": "RafperOS",
   "device": "ginkgo",
-  "version": "4.0.2.0",
+  "version": "4.0.3.0",
   "build_id": "20261206",
-  "timestamp": 1796564426,
-  "filename": "RafperOS-4.0.2.0.zip",
-  "size": 994,
-  "sha256": "3feb0fbc05315e21c5cc1d27e9f13c523a76e8eefe9dc5d22cd42567954bb8e0",
-  "md5": "2efb989298c6fe310af46a749edf891c",
-  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/4.0.2.0/RafperOS-4.0.2.0.zip",
-  "changelog": "Hi! 👋\nThis is a RafperOS 4.0.2.0 test update. It only shows a message in recovery and does not change anything on your system.",
+  "timestamp": 1796564635,
+  "filename": "RafperOS-4.0.3.0.zip",
+  "size": 1026,
+  "sha256": "4e6a36c1633a1ffc529d4d517889431e7dcf8cd65fb4d029f79269a1a621e019",
+  "md5": "13f09e204c4946accc58843ee2f999e1",
+  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/4.0.3.0/RafperOS-4.0.3.0.zip",
+  "changelog": "Hi! 👋\nThis is a RafperOS 4.0.3.0 test update. It only shows \"Hi That Is An Test\" in recovery for 10 seconds and does not change anything on your system.",
   "banner": {
     "headimage": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/assets/"
   },
