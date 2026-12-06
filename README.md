@@ -30,4 +30,4 @@ Without being in `priv-app`, the app works for checking and downloading, but the
 
 ## Test update
 
-`ota/files/RafperOS-4.0.2-test.zip` is a tiny test package for checking the whole OTA flow (check → download → flash in recovery). It only prints a message in recovery (*"Hi! This is a test."*) and **does not modify anything** on the device.
+`ota/files/<version>/RafperOS-<version>.zip` (e.g. `ota/files/4.0.2.0/RafperOS-4.0.2.0.zip`) is a tiny test package for checking the whole OTA flow (check → download → flash in recovery). It only prints a message in recovery (*"Hi! This is a test."*) and **does not modify anything** on the device.

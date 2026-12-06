@@ -8,7 +8,7 @@
   "size": 1035,
   "sha256": "36c9405f3a0e86de5f1fec8e89c4e592f14e83ecf77ef931539245c60a282fb4",
   "md5": "14ee9d6bf997396e90b39dccdb8bc10e",
-  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/RafperOS-4.0.2.0.zip",
+  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/4.0.2.0/RafperOS-4.0.2.0.zip",
   "changelog": "Hi! 👋\nThis is a RafperOS 4.0.2.0 test update. It only shows a message in recovery and does not change anything on your system.",
   "banner": {
     "headimage": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/assets/"
