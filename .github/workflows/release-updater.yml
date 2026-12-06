@@ -51,13 +51,13 @@ jobs:
 
       - name: Build the flashable zip
         env:
-          ZIP: ${{ steps.n.outputs.zip }}
-          APK: ${{ steps.n.outputs.apk }}
+          OUT_ZIP: ${{ steps.n.outputs.zip }}   # do NOT name this variable ZIP: `zip` reads it as options
+          OUT_APK: ${{ steps.n.outputs.apk }}
         run: |
-          (cd updater && zip -r -X -9 "../$ZIP" META-INF files)
-          cp updater/files/Updater.apk "$APK"
-          unzip -tq "$ZIP"
-          sha256sum "$ZIP" "$APK" | tee SHA256SUMS.txt
+          (cd updater && zip -r -X -9 "../$OUT_ZIP" META-INF files)
+          cp updater/files/Updater.apk "$OUT_APK"
+          unzip -tq "$OUT_ZIP"
+          sha256sum "$OUT_ZIP" "$OUT_APK" | tee SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v4
         with:
