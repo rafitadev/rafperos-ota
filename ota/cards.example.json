@@ -1,0 +1,30 @@
+{
+  "banner": {
+    "image": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/assets/rafperos-banner.png"
+  },
+  "cards": {
+    "Highlights": [
+      {
+        "txt": "New update flow",
+        "bold": 1,
+        "subTitle": 1
+      },
+      {
+        "txt": "Updates now show up right after you open the Updater."
+      },
+      {
+        "txt": "The download button is on the main screen, just like stock."
+      }
+    ],
+    "System": [
+      {
+        "txt": "Fixed the Updater crash on Android 16.",
+        "list": 1
+      },
+      {
+        "txt": "Background update check every 30 minutes.",
+        "list": 1
+      }
+    ]
+  }
+}

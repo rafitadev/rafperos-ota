@@ -1,13 +1,41 @@
 {
   "rom": "RafperOS",
   "device": "ginkgo",
-  "version": "4.0.2-test",
+  "version": "4.0.2.0",
   "build_id": "20261206",
-  "timestamp": 1796515323,
-  "filename": "RafperOS-4.0.2-test.zip",
-  "size": 593,
-  "sha256": "d6ae87bdf220ec289e2a24f54db08657f25f39445703fa124407b4b76caf42a3",
-  "md5": "2511337ebc1dfcae4bdc2fb3bcb46e62",
-  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/RafperOS-4.0.2-test.zip",
-  "changelog": "Hi! 👋\nThis is a RafperOS test update. It only shows a message in recovery and does not change anything on your system."
+  "timestamp": 1796517379,
+  "filename": "RafperOS-4.0.2.0.zip",
+  "size": 1035,
+  "sha256": "36c9405f3a0e86de5f1fec8e89c4e592f14e83ecf77ef931539245c60a282fb4",
+  "md5": "14ee9d6bf997396e90b39dccdb8bc10e",
+  "url": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/files/RafperOS-4.0.2.0.zip",
+  "changelog": "Hi! 👋\nThis is a RafperOS 4.0.2.0 test update. It only shows a message in recovery and does not change anything on your system.",
+  "banner": {
+    "image": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/assets/rafperos-banner.png"
+  },
+  "cards": {
+    "Highlights": [
+      {
+        "txt": "New update flow",
+        "bold": 1,
+        "subTitle": 1
+      },
+      {
+        "txt": "Updates now show up right after you open the Updater."
+      },
+      {
+        "txt": "The download button is on the main screen, just like stock."
+      }
+    ],
+    "System": [
+      {
+        "txt": "Fixed the Updater crash on Android 16.",
+        "list": 1
+      },
+      {
+        "txt": "Background update check every 30 minutes.",
+        "list": 1
+      }
+    ]
+  }
 }

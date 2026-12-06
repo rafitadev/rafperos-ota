@@ -22,6 +22,7 @@ def main():
     ap.add_argument("version")
     ap.add_argument("--changelog", default="")
     ap.add_argument("--changelog-file")
+    ap.add_argument("--cards-file", help="JSON com banner/icons/cards (cards de changelog estilo stock). Ver ota/cards.example.json")
     ap.add_argument("--device", default="ginkgo")
     ap.add_argument("--rom", default="RafperOS")
     ap.add_argument("--timestamp", type=int, default=int(time.time()))
@@ -55,6 +56,12 @@ def main():
         "url": a.url,
         "changelog": changelog,
     }
+    if a.cards_file:
+        with open(a.cards_file, encoding="utf-8") as cf:
+            extra = json.load(cf)
+        for k in ("banner", "icons", "cards"):
+            if k in extra:
+                data[k] = extra[k]
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
