@@ -1,33 +1,261 @@
-# RafperOS Updater
+# RafperOS OTA
 
-OTA app for RafperOS (a HyperOS 4 port for the Redmi Note 8 / ginkgo), in the style of the LineageOS Updater:
-open the app → it reads the JSON from this repository → downloads the zip (Google Drive) → reboots into recovery and installs.
+OTA server and Updater for **RafperOS** (a HyperOS 4 port for the Redmi Note 8 / `ginkgo`).
 
-## How to publish an update
+The ROM ships the stock HyperOS **Updater**, patched so that it reads *this repository* instead of Xiaomi's
+servers. You publish an update by committing a JSON file; the phone shows it with the stock look
+(banner, changelog cards, download button on the main screen).
 
-1. Upload the ROM zip to Google Drive and set sharing to **"Anyone with the link"**.
-2. Generate the JSON:
+```
+ phone (Updater) ── GET ──► raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/ginkgo.json
+        │
+        │  "version" in the JSON  !=  ro.mi.os.version.incremental on the phone ?
+        ▼
+  update card (banner + changelog cards) ─► Download ─► zip from "url" ─► MD5 check ─► Install
+                                                                                         │
+                                                         writes the command to the BCB, reboots into TWRP/OrangeFox
+```
+
+## Table of contents
+
+1. [Repository layout](#repository-layout)
+2. [Install the Updater on a device](#1-install-the-updater-on-a-device)
+3. [Configure the ROM (version matching)](#2-configure-the-rom-version-matching)
+4. [Publish an update](#3-publish-an-update)
+5. [Banner, icons and changelog cards](#4-banner-icons-and-changelog-cards)
+6. [Hosting the ROM zip](#5-hosting-the-rom-zip)
+7. [Add another device](#6-add-another-device)
+8. [Troubleshooting](#7-troubleshooting)
+9. [Releases and CI](#8-releases-and-ci)
+10. [Security](#9-security)
+
+## Repository layout
+
+```
+ota/
+  ginkgo.json                  <- what the Updater downloads (one file per device)
+  cards.example.json           <- template for banner / icons / changelog cards
+  assets/rafperos-banner.png   <- banner image (1280x720 PNG)
+  files/<version>/<zip>        <- small test zips hosted in the repo (see "Hosting the ROM zip")
+tools/make_ota_json.py         <- generates ota/<device>.json from a ROM zip
+app/, installer/               <- standalone Java updater app (alternative, see "Releases and CI")
+.github/workflows/             <- build.yml (Java app) and release-assets.yml (publishes Updater zips)
+```
+
+The patched Updater itself (`Fix_Updater_Privapp_RafperOS_vNN.zip`) is **not** stored in `main`;
+download it from the [**Releases**](../../releases) tab (tags `updater-vNN`).
+
+---
+
+## 1. Install the Updater on a device
+
+1. Download `Fix_Updater_Privapp_RafperOS_vNN.zip` from the latest `updater-v*` release.
+2. Boot into **TWRP / OrangeFox**.
+3. Flash the zip (Install → select the zip → swipe). Flashing over an older version is fine.
+4. Reboot to system and open the **Updater** (Settings → About phone → the HyperOS version entry). It checks as soon as it opens.
+
+What the zip does (it never touches the rest of the ROM):
+
+| Step | Result |
+|------|--------|
+| 1 | Installs the patched `Updater.apk` to `<product>/app/Updater/` |
+| 2 | Adds `privapp-permissions-updater-rafperos.xml` to `<product>/etc/permissions/` (privileged permissions for `com.android.updater`) |
+| 3 | Adds `hiddenapi-package-whitelist-rafperos-updater.xml` to `<product>/etc/sysconfig/` (lets the Updater use the MIUI hidden APIs) |
+| 4 | Sets `ro.control_privapp_permissions=log` in the system `build.prop` (backup saved as `build.prop.rafper.bak`), so a missing permission allowlist can never bootloop the device |
+
+Requirements: the recovery must be able to mount `/product` read-write (the script mounts `/system_root`,
+`/system`, `/product` and `/system_ext` by itself and aborts with an error message if it cannot).
+
+> Tip: the flash log prints `product: <path>` and one `ok:` line per step. If it prints `ERRO:`, copy the recovery log.
+
+## 2. Configure the ROM (version matching)
+
+The Updater decides whether an update exists by comparing the JSON `version` with the version of the
+**installed ROM**. Both must be set correctly, otherwise you get "update available" forever, or never.
+
+In the ROM's `build.prop` (system), set the same string you use as `version` in the JSON:
+
+```
+ro.mi.os.version.incremental=4.0.3.0
+```
+
+Rules:
+
+- JSON `version` **different** from the phone's version  → the update is shown.
+- JSON `version` **equal** to the phone's version → "up to date".
+- The Updater also compares against `ro.build.version.incremental`; the update is shown only if the JSON version
+  differs from both.
+- So: every ROM build gets a new version string, and that same string goes into `ota/<device>.json`.
+- `timestamp` and `build_id` in the JSON are informational (the generator fills them in).
+
+## 3. Publish an update
+
+1. Build the ROM zip, e.g. `RafperOS-4.1.0.0.zip`.
+2. Host it (see [Hosting the ROM zip](#5-hosting-the-rom-zip)) and get a direct download link.
+3. Prepare the banner / changelog cards (see [next section](#4-banner-icons-and-changelog-cards)).
+4. Generate the JSON:
+
+   ```bash
+   python3 tools/make_ota_json.py RafperOS-4.1.0.0.zip \
+     "https://drive.google.com/file/d/FILE_ID/view?usp=sharing" 4.1.0.0 \
+     --changelog "- Fixed X\n- New Y" \
+     --cards-file ota/my-cards.json
    ```
-   python3 tools/make_ota_json.py RafperOS-4.1-ginkgo.zip "DRIVE_LINK" 4.1 --changelog "- Feature 1\n- Feature 2"
+
+   Useful options: `--device ginkgo`, `--rom RafperOS`, `--changelog-file notes.txt`, `--out ota/ginkgo.json`.
+   The script computes `size`, `md5` and `sha256` from the zip, so run it against the **final** zip.
+5. `git add ota/ginkgo.json && git commit -m "OTA 4.1.0.0" && git push`.
+6. Check that `https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/ginkgo.json` shows the new version
+   (GitHub caches raw files for a few minutes).
+7. On the phone, open the Updater: it shows the new update. The background check also runs every **30 minutes**.
+
+## 4. Banner, icons and changelog cards
+
+These are optional fields of `ota/<device>.json`. The Updater passes them to the stock UI:
+
+| JSON field | Goes to (stock key) | What it is |
+|------------|--------------------|------------|
+| `banner.headimage` | `FileMirror.headimage` | **Base URL** of the images. Must end with `/`. |
+| `head_images.LogHeadImage` | `HeadImages.LogHeadImage` | Banner file name, light mode (appended to `banner.headimage`) |
+| `head_images.LogDarkHeadImage` | `HeadImages.LogDarkHeadImage` | Banner file name, dark mode |
+| `icons` | `Icon` | Icon set, passed through unchanged (optional) |
+| `cards` | changelog cards | Groups of changelog lines (below) |
+| `changelog` | `Log` | Plain-text fallback, one line per `\n` |
+
+### Adding or changing the banner
+
+1. Put the image in `ota/assets/`, e.g. `ota/assets/my-banner.png`. The current banner is a 1280×720 PNG (~1.2 MB);
+   keep it in that ballpark so it loads fast.
+2. Point the JSON at it (same file for both modes is fine, or use two files for light/dark):
+
+   ```json
+   "banner": {
+     "headimage": "https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/assets/"
+   },
+   "head_images": {
+     "LogHeadImage": "my-banner.png",
+     "LogDarkHeadImage": "my-banner-dark.png"
+   }
    ```
-3. Commit/push `ota/ginkgo.json`. Done: anyone who opens the app will see the update.
-4. In the ROM's `build.prop`, use the same values the script printed:
-   `ro.rafperos.build_timestamp=...` and `ro.rafperos.version=...`.
+3. Commit and push. Tip: when you change the picture, give it a **new file name** so nothing serves a stale cached copy.
 
-The address the app reads is
-`https://raw.githubusercontent.com/rafitadev/rafperos-ota/main/ota/ginkgo.json`
-(it can be changed in Settings inside the app).
+The banner shows whenever the JSON has `head_images`.
 
-> Note: GitHub caches raw files for a few minutes, so a newly pushed update may take a short while to show up.
+### Changelog cards
 
-## Installing the app on the ROM
+`cards` is an object: **group title → list of lines**. Each line is an object:
 
-Every GitHub Actions build produces the following in the **Releases** tab:
-- `RafperOSUpdater.apk`
-- `RafperOS-Updater-Installer.zip` — flashable in TWRP/OrangeFox. It only removes Xiaomi's Updater and puts RafperOSUpdater in `/system/priv-app` together with the permissions XML. It does not touch the rest of the ROM.
+| Key | Meaning |
+|-----|---------|
+| `txt` | The text |
+| `bold: 1` | Bold line |
+| `subTitle: 1` | Sub-title style line (used with `bold`) |
+| `list: 1` | Shown as a list item |
 
-Without being in `priv-app`, the app works for checking and downloading, but the **Install** button only reboots into recovery if the device is rooted; otherwise it shows the path of the zip so you can flash it manually.
+```json
+"cards": {
+  "Highlights": [
+    { "txt": "New update flow", "bold": 1, "subTitle": 1 },
+    { "txt": "Updates show up as soon as you open the Updater." }
+  ],
+  "System": [
+    { "txt": "Fixed the Updater crash on Android 16.", "list": 1 }
+  ]
+}
+```
 
-## Test update
+Start from `ota/cards.example.json`: copy it to `ota/my-cards.json`, edit it, and pass it with `--cards-file`.
+The generator copies `banner`, `head_images`, `icons` and `cards` from that file into the final JSON.
 
-`ota/files/<version>/RafperOS-<version>.zip` (e.g. `ota/files/4.0.2.0/RafperOS-4.0.2.0.zip`) is a tiny test package for checking the whole OTA flow (check → download → flash in recovery). It only prints a message in recovery (*"Hi! This is a test."*) and **does not modify anything** on the device.
+## 5. Hosting the ROM zip
+
+The JSON field `url` is the link the Updater downloads from. Options:
+
+| Where | How | Notes |
+|-------|-----|-------|
+| **Google Drive** | Share as "Anyone with the link" and use the normal share link | Supported: the Updater converts it into a direct download. Good for big zips. |
+| **GitHub Release asset** | Attach the zip to a release and use the `releases/download/<tag>/<file>` link | No size problem (up to 2 GB per file). Not tested with this Updater yet. |
+| **This repo** | `ota/files/<version>/<zip>` and a raw link | Only for **tiny** files: GitHub blocks files over 100 MB. Used for the test zips. |
+
+If you host the zip in the repo, keep the folder layout `ota/files/<version>/<filename>`: the Updater also builds
+the mirror path `ota/files/<version>/<filename>` from the JSON `version` and `filename`.
+
+The Updater verifies the downloaded file against the `md5` in the JSON, so always generate the JSON from the exact zip you host.
+
+**Test update:** `ota/files/4.0.3.0/RafperOS-4.0.3.0.zip` is a tiny package that only prints
+*"Hi That Is An Test"* in recovery for 10 seconds and changes nothing. Use it to test the whole flow
+(check → download → install in recovery).
+
+## 6. Add another device
+
+One Updater build reads **one** JSON file (`ota/ginkgo.json` in the current build). For another device
+(example: codename `lavender`):
+
+**a) Create the device JSON**
+
+```bash
+python3 tools/make_ota_json.py RafperOS-4.1.0.0-lavender.zip "<DOWNLOAD_URL>" 4.1.0.0 \
+  --device lavender --cards-file ota/my-cards.json --out ota/lavender.json
+git add ota/lavender.json && git commit -m "Add lavender" && git push
+```
+
+**b) Point the Updater at that file.** The JSON address is compiled into the APK in two smali files
+(`RafOta.smali` and `RafCheck.smali`). You need Java, [apktool](https://apktool.org) and an APK signer
+(for example `uber-apk-signer`), plus your own keystore:
+
+```bash
+# 1. decompile the APK that is inside the Fix_Updater zip (files/Updater.apk)
+java -jar apktool.jar d -f -o upd Updater.apk
+
+# 2. swap the JSON name in every place it appears (3 occurrences)
+grep -rl "ota/ginkgo.json" upd/smali | xargs sed -i 's#/ota/ginkgo\.json#/ota/lavender.json#g'
+
+# 3. rebuild and sign (use the SAME keystore for every build, see "Security")
+java -jar apktool.jar b -o Updater_unsigned.apk upd
+java -jar uber-apk-signer.jar -a Updater_unsigned.apk -o signed \
+     --ks my.jks --ksAlias my_alias --ksPass '***' --ksKeyPass '***' --allowResign
+
+# 4. replace files/Updater.apk inside the Fix_Updater zip with signed/*-aligned-signed.apk and flash it
+```
+
+If you also moved the repository (a fork), replace `rafitadev/rafperos-ota` the same way.
+
+**c) On the new device's ROM**, set `ro.mi.os.version.incremental` as described in
+[Configure the ROM](#2-configure-the-rom-version-matching).
+
+## 7. Troubleshooting
+
+**The update does not show up**
+
+1. Open the raw JSON URL in a browser. Is the new `version` there? (cache: wait ~5 minutes)
+2. Compare with the phone: `adb shell getprop ro.mi.os.version.incremental` and
+   `adb shell getprop ro.build.version.incremental`. If one equals the JSON `version`, the Updater says "up to date".
+3. Check the background job exists (a 30-minute periodic job, id 106):
+   `adb shell dumpsys jobscheduler | grep -A4 "com.android.updater/.DailyCheckJobService"`
+4. Force a check: open the Updater once, then
+   `adb shell cmd jobscheduler run -f com.android.updater 106`
+5. Capture a log right after:
+   `adb logcat -d | grep -E "RafOta|DailyCheckJob|UpdateService|AndroidRuntime|FATAL|Updater"`
+
+**Download fails / "file is corrupted"**: the JSON `md5` must match the hosted zip. Regenerate the JSON from that exact file.
+
+**Install button does not boot into recovery**: capture `adb logcat -s Updater2` (the recovery step logs there under
+`RafRecovery`) and the recovery log (`/tmp/recovery.log`).
+
+**The Updater crashes on open**: make sure you flashed the latest `updater-v*` release and rebooted; send
+`adb logcat -b crash -d`.
+
+## 8. Releases and CI
+
+- **`updater-vNN` releases** contain the flashable `Fix_Updater_Privapp_RafperOS_vNN.zip` and the standalone patched APK.
+  The workflow `release-assets.yml` attaches files from a branch to an existing release (Actions → *Attach files to a release*).
+- **`v1.0-buildN` releases** are produced by `build.yml` on every push to `main` that is not only `ota/**` or `*.md` files: they hold
+  the standalone Java updater app (`RafperOSUpdater.apk` + installer zip). That app is an alternative to the patched
+  stock Updater and is not required for the flow described above.
+
+## 9. Security
+
+- **Never commit a keystore** (`*.jks` is already in `.gitignore`) or a GitHub token. Keep a backup of the keystore: every
+  Updater build must be signed with the **same key**, otherwise Android rejects the upgrade over the installed one.
+- If a token was ever pasted in a chat or committed by mistake, revoke it in
+  *GitHub → Settings → Developer settings → Personal access tokens* and create a new one with the minimum scope.
