@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:sharedUserId="android.uid.updater" package="com.android.updater" platformBuildVersionCode="36" platformBuildVersionName="16">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.AUTHENTICATE_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.MANAGE_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.MANAGE_USERS"/>
+    <uses-permission android:name="android.permission.WRITE_MEDIA_STORAGE"/>
+    <uses-permission android:maxSdkVersion="30" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:maxSdkVersion="30" android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.STOP_APP_SWITCHES"/>
+    <uses-permission android:name="android.permission.SET_PROCESS_LIMIT"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.REBOOT"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.SET_TIME_ZONE"/>
+    <uses-permission android:name="android.permission.WRITE_INTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.ACCESS_CACHE_FILESYSTEM"/>
+    <uses-permission android:name="android.permission.ACCESS_DOWNLOAD_MANAGER"/>
+    <uses-permission android:name="android.permission.ACCESS_DOWNLOAD_MANAGER_ADVANCED"/>
+    <uses-permission android:name="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
+    <uses-permission android:name="android.permission.UPDATE_DEVICE_STATS"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.USE_CREDENTIALS"/>
+    <uses-permission android:name="android.permission.DEVICE_POWER"/>
+    <uses-permission android:name="com.xiaomi.permission.CLOUD_MANAGER"/>
+    <uses-permission android:name="com.xiaomi.permission.MICLOUD"/>
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS"/>
+    <uses-permission android:name="android.permission.READ_SYNC_STATS"/>
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS"/>
+    <uses-permission android:name="com.android.updater.permission.RECEIVE_BROADCAST"/>
+    <uses-permission android:name="com.miui.securitycenter.permission.ACCESS_SECURITY_CENTER_PROVIDER"/>
+    <uses-permission android:name="android.permission.RECOVERY"/>
+    <uses-permission android:name="miui.permission.USE_INTERNAL_GENERAL_API"/>
+    <uses-permission android:name="miui.permission.SETTINGS_CHANGED"/>
+    <uses-permission android:name="com.anroid.settings.permission.UPDATE_INSTALL"/>
+    <uses-permission android:name="com.android.settings.permission.CLOUD_SETTINGS_PROVIDER"/>
+    <uses-permission android:name="com.anroid.settings.permission.PRIVACY_AUTHORIZATION_DIALOG"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+    <uses-permission android:name="com.miui.home.launcher.permission.UNINSTALL_SHORTCUT"/>
+    <uses-permission android:name="com.android.launcher.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.android.launcher.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.ACCESS_ALL_DOWNLOADS"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="android.permission.REAL_GET_TASKS"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.LAUNCH_MULTI_PANE_SETTINGS_DEEP_LINK"/>
+    <uses-permission android:name="android.permission.CHANGE_CONFIGURATION"/>
+    <uses-permission android:name="android.permission.INSTALL_PACKAGE_UPDATES"/>
+    <uses-permission android:name="android.permission.MANAGE_APEX"/>
+    <uses-permission android:name="android.permission.DELETE_PACKAGES"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="com.android.updater.receiver.UrlChangeReceiver"/>
+    <uses-permission android:name="miui.permission.USE_INTERNAL_GENERAL_API"/>
+    <permission android:name="com.android.updater.receiver.UrlChangeReceiver" android:protectionLevel="signature"/>
+    <permission android:name="com.android.updater.permission.ACCESS_UPDATESERVICE" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.android.updater.permission.RECEIVE_BROADCAST" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.android.updater.permission.UPDATE_PROVIDER" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.android.updater.permission.MIPUSH_RECEIVE" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.android.updater.permission.MIPUSH_RECEIVE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <meta-data android:name="com.miui.bugreport.LOG_DIR" android:resource="@xml/log_paths"/>
+    <meta-data android:name="os_private_label" android:value="PRIVATE_OS020"/>
+    <uses-permission android:name="com.miui.bugreport.permission.DUMP_CACHED_LOG"/>
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+    <permission android:name="com.android.updater.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.android.updater.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:name="com.android.updater.Application" android:networkSecurityConfig="@xml/network_security_config" android:preserveLegacyExternalStorage="true" android:requestLegacyExternalStorage="true" android:resizeableActivity="false" android:supportsRtl="true" android:theme="@style/AppTheme" android:usesNonSdkApi="true">
+        <meta-data android:name="os_private_label" android:value="PRIVATE_OS030"/>
+        <meta-data android:name="android.supports_size_changes" android:value="true"/>
+        <meta-data android:name="miui.supportAppContinuity" android:value="true"/>
+        <meta-data android:name="privacy_revoke_tips" android:resource="@string/privacy_revoke_msg"/>
+        <uses-library android:name="micloud-sdk"/>
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+        <uses-library android:name="gson.jar"/>
+        <property android:name="android.view.PROPERTY_MIUI_SMOOTH_CORNER_ENABLED" android:value="true"/>
+        <property android:name="android.view.PROPERTY_MIUI_LARGE_FONT_ENABLED" android:value="true"/>
+        <activity android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true" android:label="@string/app_name" android:launchMode="singleTask" android:name="com.android.updater.MainActivity" android:permission="com.android.updater.permission.ACCESS_UPDATESERVICE" android:screenOrientation="behind" android:theme="@style/Theme.DayNight.Updater">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="miui.intent.action.CHECK_UPDATE"/>
+                <action android:name="android.intent.action.SEARCH"/>
+                <action android:name="mi.quicksearch.intent.action.RETRIEVE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:exported="true" android:name="com.miui.updater.SESSION_API_APEX_PACKAGE_INSTALLED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:exported="true" android:name="com.miui.updater.SESSION_API_PACKAGE_INSTALLED"/>
+            </intent-filter>
+            <meta-data android:name="switchanimationtype" android:value="true"/>
+            <meta-data android:name="functionindex" android:resource="@xml/functionindex"/>
+            <meta-data android:name="mi.quicksearch.hints" android:resource="@xml/mi_quicksearch_hints"/>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true" android:label="@string/app_name" android:launchMode="singleTask" android:name="com.android.updater.MainActivity2" android:screenOrientation="behind" android:theme="@style/Theme.DayNight.Updater"/>
+        <activity android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true" android:launchMode="singleTask" android:name="com.android.updater.UpdateActivity" android:screenOrientation="behind" android:theme="@style/Theme.New.Updater.DayNight">
+            <meta-data android:name="switchanimationtype" android:value="true"/>
+        </activity>
+        <activity android:exported="false" android:label="@string/menu_title_current_version_log" android:launchMode="singleTop" android:name="com.android.updater.CurrentLogActivity" android:screenOrientation="behind" android:theme="@style/Theme.DayNight.White">
+            <intent-filter>
+                <action android:name="miui.intent.action.CURRENT_LOG"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:excludeFromRecents="true" android:label="@string/root_acquired" android:launchMode="singleTask" android:name="com.miui.permcenter.root.RootAcquiredActivity" android:screenOrientation="behind" android:taskAffinity="com.miui.permcenter.root" android:theme="@style/Theme.DayNight"/>
+        <activity android:launchMode="singleTask" android:name="com.android.updater.other.HugeChangeActivity" android:screenOrientation="portrait" android:taskAffinity="com.android.updater.hugechange" android:theme="@style/Theme.DayNight.Immersion"/>
+        <activity android:excludeFromRecents="true" android:label="@string/title_tip" android:launchMode="singleTop" android:name="com.android.updater.tip.TipActivity" android:screenOrientation="portrait" android:theme="@style/Theme.DayNight.Immersion"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTop" android:name="com.android.updater.UpdateSettingActivity" android:screenOrientation="behind" android:theme="@style/Theme.Compat.Preference.DayNight">
+            <intent-filter>
+                <action android:name="miui.intent.action.SET_AUTO_MODE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:excludeFromRecents="true" android:label="@string/accessibility_image" android:launchMode="singleTop" android:name="com.android.updater.changelog.BigImageActivity" android:screenOrientation="behind" android:theme="@style/Theme.Dark.Immersion"/>
+        <activity android:excludeFromRecents="true" android:launchMode="singleTop" android:name="com.android.updater.other.MenuMoreActivity" android:screenOrientation="behind" android:theme="@style/Theme.Compat.Preference.DayNight"/>
+        <activity android:excludeFromRecents="true" android:launchMode="singleTop" android:name="com.android.updater.SwitchVersionActivity" android:screenOrientation="portrait" android:theme="@style/Theme.DayNight.NoTitle.Transparent"/>
+        <activity android:label="@string/apex_icon_show_title" android:launchMode="singleTop" android:name="com.android.updater.cota.InstallApkSessionApi" android:screenOrientation="behind" android:theme="@style/Theme.DayNight.White"/>
+        <activity android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:label="" android:launchMode="singleTop" android:name="com.android.updater.DemoRebootActivity" android:screenOrientation="behind" android:theme="@style/Theme.DayNight.White">
+            <property android:name="miui.window.DOT_ENABLED" android:value="false"/>
+        </activity>
+        <activity android:exported="false" android:label="@string/switch_system_version" android:launchMode="singleTop" android:name="com.android.updater.SwitchSystemVersionActivity" android:screenOrientation="behind" android:theme="@style/AppTheme.DayNight"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:label="@string/new_version_remind" android:launchMode="singleInstance" android:name="com.android.updater.NewVersionDialogActivity" android:screenOrientation="behind" android:theme="@style/Theme.AlertDialogActivity"/>
+        <service android:exported="true" android:name="com.android.updater.UpdateService" android:permission="com.android.updater.permission.ACCESS_UPDATESERVICE"/>
+        <service android:name="com.android.updater.DailyCheckJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:name="com.android.updater.server.UploadInfoJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:exported="false" android:name="com.android.updater.push.FCMMessagingService">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <receiver android:exported="true" android:name="com.android.updater.receiver.BootCompletedReceiver" android:permission="android.permission.RECEIVE_BOOT_COMPLETED">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.provision.action.PROVISION_COMPLETE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.android.updater.receiver.DailyCheckReceiver">
+            <intent-filter>
+                <action android:name="com.android.updater.CHECK_TIME"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.android.updater.receiver.SimChangeReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.SIM_STATE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <provider android:authorities="com.android.updater.provider" android:exported="true" android:name="com.android.updater.provider.UpdateProvider" android:permission="com.android.updater.permission.UPDATE_PROVIDER"/>
+        <receiver android:exported="false" android:name="com.android.updater.receiver.LauncherDialogReceiver">
+            <intent-filter>
+                <action android:name="com.android.updater.intent.ACTION_SHOW_DIALOG"/>
+                <action android:name="temp_action"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.android.updater.receiver.LanguageReceiver">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.LOCALE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:enabled="true" android:exported="true" android:name="com.android.updater.receiver.UrlChangeReceiver" android:permission="com.android.updater.receiver.UrlChangeReceiver">
+            <intent-filter>
+                <action android:name="com.android.updater.receiver.UrlChangeReceiver"/>
+            </intent-filter>
+        </receiver>
+        <service android:enabled="true" android:name="com.xiaomi.push.service.XMPushService" android:process=":pushservice"/>
+        <service android:enabled="true" android:exported="false" android:name="com.xiaomi.push.service.XMJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:process=":pushservice"/>
+        <service android:enabled="true" android:exported="true" android:name="com.xiaomi.mipush.sdk.PushMessageHandler" android:permission="com.xiaomi.xmsf.permission.MIPUSH_RECEIVE"/>
+        <service android:enabled="true" android:name="com.xiaomi.mipush.sdk.MessageHandleService"/>
+        <receiver android:exported="true" android:name="com.xiaomi.push.service.receivers.NetworkStatusReceiver">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.xiaomi.push.service.receivers.PingReceiver" android:process=":pushservice">
+            <intent-filter>
+                <action android:name="com.xiaomi.push.PING_TIMER"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.android.updater.push.MIPushMessageReceiver" android:permission="com.xiaomi.xmsf.permission.MIPUSH_RECEIVE">
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.RECEIVE_MESSAGE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.MESSAGE_ARRIVED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaomi.mipush.ERROR"/>
+            </intent-filter>
+        </receiver>
+        <meta-data android:name="miuixpreference" android:value="3.1"/>
+        <meta-data android:name="appcompat" android:value="3.1"/>
+        <meta-data android:name="miuixbasewidget" android:value="1.0"/>
+        <meta-data android:name="flexible" android:value="1.0"/>
+        <meta-data android:name="miuixstretchablewidget" android:value="1.0"/>
+        <meta-data android:name="slidingwidget" android:value="1.0"/>
+        <meta-data android:name="popupwidget" android:value="1.0"/>
+        <meta-data android:name="androidbasewidget" android:value="1.0"/>
+        <meta-data android:name="viewpager" android:value="2.0"/>
+        <meta-data android:name="springback" android:value="3.1"/>
+        <meta-data android:name="viewpager2" android:value="2.0"/>
+        <meta-data android:name="pickerwidget" android:value="1.0"/>
+        <meta-data android:name="recyclerview" android:value="2.0"/>
+        <meta-data android:name="recyclerview_card" android:value="1.0"/>
+        <meta-data android:name="cardview" android:value="1.0"/>
+        <meta-data android:name="nest" android:value="2.0"/>
+        <meta-data android:name="dynamicoverscroller" android:value="2.0"/>
+        <meta-data android:name="recyclerview_animator" android:value="2.0"/>
+        <meta-data android:name="transition" android:value="1.0"/>
+        <meta-data android:name="folme" android:value="2.0"/>
+        <meta-data android:name="smooth" android:value="1.0"/>
+        <meta-data android:name="devicebaseinfo" android:value="1.0"/>
+        <meta-data android:name="log" android:value="1.0"/>
+        <meta-data android:name="com.miui.bugreport.DEFAULT_LOG_DIR" android:resource="@xml/default_log_paths"/>
+        <provider android:authorities="com.android.updater.provider.bugreport" android:exported="true" android:name="com.miui.bugreport.logprovider.DumpLogProvider" android:permission="com.miui.bugreport.permission.DUMP_CACHED_LOG">
+            <intent-filter>
+                <action android:name="com.miui.bugreport.intent.ACTION_DUMP_CACHED_LOG"/>
+            </intent-filter>
+        </provider>
+        <uses-library android:name="androidx.window.extensions" android:required="false"/>
+        <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+        <meta-data android:name="MIPUSH_SDK_ONE_PUSH" android:value="true"/>
+        <meta-data android:name="OP_CHANNEL_GROUP" android:value="true"/>
+        <meta-data android:name="MIPUSH_SDK_VERSION_CODE" android:value="70124"/>
+        <meta-data android:name="MIPUSH_SDK_VERSION_NAME" android:value="7_12_4-C"/>
+        <service android:exported="true" android:name="com.xiaomi.push.service.UploadLogSDKService" android:permission="miui.permission.USE_INTERNAL_GENERAL_API" android:process=":uploadLogProcess">
+            <intent-filter>
+                <action android:name="com.xiaomi.push.UPLOAD_LOG_SDK_SERVICE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </service>
+        <provider android:authorities="com.android.updater.push.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.xiaomi.push.service.logupload.LogUploadFileProvider"/>
+        <activity android:enabled="true" android:excludeFromRecents="true" android:exported="true" android:launchMode="singleInstance" android:name="com.xiaomi.mipush.sdk.NotificationClickedActivity" android:permission="com.xiaomi.xmsf.permission.MIPUSH_RECEIVE" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <meta-data android:name="supportStyle" android:value="scene|voip"/>
+        </activity>
+        <receiver android:exported="true" android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver" android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE"/>
+            </intent-filter>
+            <meta-data android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED" android:value="true"/>
+        </receiver>
+        <service android:directBootAware="true" android:exported="false" android:name="com.google.firebase.messaging.FirebaseMessagingService">
+            <intent-filter android:priority="-500">
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <service android:directBootAware="true" android:exported="false" android:name="com.google.firebase.components.ComponentDiscoveryService">
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <meta-data android:name="haptic" android:value="1.0"/>
+        <meta-data android:name="graphics" android:value="2.0"/>
+        <meta-data android:name="core" android:value="2.0"/>
+        <meta-data android:name="theme" android:value="1.0"/>
+        <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <provider android:authorities="com.android.updater.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <meta-data android:name="spring" android:value="1.0"/>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <service android:exported="false" android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery">
+            <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" android:value="cct"/>
+        </service>
+        <service android:exported="false" android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:exported="false" android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"/>
+        <meta-data android:name="animation" android:value="1.0"/>
+    </application>
+</manifest>

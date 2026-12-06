@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme.DayNight" parent="@style/Theme.DayNight">
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="preferenceTheme">@style/Theme.PreferenceOverlay.DayNight</item>
+    </style>
+    <style name="Base.Theme.AppCompat" parent="@style/Base.V28.Theme.AppCompat" />
+    <style name="Base.Theme.AppCompat.Light" parent="@style/Base.V28.Theme.AppCompat.Light" />
+    <style name="CardView.DayNight" parent="@style/CardView.Light">
+        <item name="android:outlineSpotShadowColor">#ff000000</item>
+        <item name="outlineStyle">@style/BackgroundOutline.Light</item>
+    </style>
+    <style name="Miuix.AppCompat.TextAppearance.CommentPreference" parent="@style/Miuix.AppCompat.TextAppearance">
+        <item name="android:textSize">@dimen/miuix_preference_commnet_text_size</item>
+        <item name="android:textColor">?preferenceCommentTextColor</item>
+        <item name="android:lineHeight">@dimen/miuix_preference_commnet_line_height</item>
+    </style>
+    <style name="Theme.AlertDialogActivity" parent="@style/Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="windowActionBar">false</item>
+    </style>
+    <style name="Theme.Compat.Preference.DayNight" parent="@style/Theme.DayNight">
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="actionBarButtonMaterial">true</item>
+        <item name="bgBlurOptions">splitActionBar</item>
+        <item name="contentAutoFitSystemWindow">false</item>
+        <item name="preferenceTheme">@style/Theme.PreferenceOverlay.DayNight</item>
+        <item name="windowActionBarOverlay">true</item>
+        <item name="windowExtraPaddingApplyToContentEnable">true</item>
+        <item name="windowExtraPaddingHorizontalEnable">true</item>
+        <item name="windowSplitActionBar">true</item>
+    </style>
+    <style name="Theme.Dark.FloatingWindow" parent="@style/Theme.Dark">
+        <item name="android:windowBackground">@drawable/miuix_appcompat_floating_window_bg_dark</item>
+        <item name="android:windowIsTranslucent">@bool/miuix_appcompat_floating_window_is_translucent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:actionModeBackground">@drawable/miuix_appcompat_floating_action_mode_bg_dark</item>
+        <item name="android:actionBarSize">@dimen/miuix_appcompat_action_bar_floating_height</item>
+        <item name="android:actionModeSplitBackground">@drawable/miuix_appcompat_floating_action_bar_split_bg_dark</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="actionBarExpandBackground">@drawable/miuix_appcompat_floating_action_bar_split_bg_expanded_dark</item>
+        <item name="actionBarFloatingMaskColor">@color/miuix_appcompat_floating_window_bg_color_dark</item>
+        <item name="actionBarSplitBackground">@drawable/miuix_appcompat_floating_action_bar_split_bg_dark</item>
+        <item name="actionbarSearchMaskColor">@color/miuix_appcompat_floating_action_bar_search_mask_color_dark</item>
+        <item name="isMiuixFloatingTheme">true</item>
+        <item name="listMenuBackground">@drawable/miuix_appcompat_floating_list_menu_bg_dark</item>
+        <item name="miuixAppcompatColorPrimary">@color/miuix_appcompat_floating_primary_color_dark</item>
+        <item name="miuixAppcompatFloatingWindowBorderColor">@color/miuix_appcompat_floating_window_border_color_dark</item>
+        <item name="windowFixedHeightMajor">@dimen/miuix_appcompat_floating_window_fixed_height_major</item>
+        <item name="windowFixedHeightMinor">@dimen/miuix_appcompat_floating_window_fixed_height_minor</item>
+        <item name="windowFixedWidthMajor">@dimen/miuix_appcompat_floating_window_fixed_width_major</item>
+        <item name="windowFixedWidthMinor">@dimen/miuix_appcompat_floating_window_fixed_width_minor</item>
+        <item name="windowFloating">@bool/miuix_appcompat_window_floating</item>
+        <item name="windowFullHeightMajor">@dimen/miuix_appcompat_dialog_full_height_major</item>
+        <item name="windowMaxHeightMajor">@dimen/miuix_appcompat_dialog_max_height_major</item>
+        <item name="windowMaxHeightMinor">@dimen/miuix_appcompat_dialog_max_height_minor</item>
+        <item name="windowMaxWidthMajor">@dimen/miuix_appcompat_dialog_max_width_major</item>
+        <item name="windowMaxWidthMinor">@dimen/miuix_appcompat_dialog_max_width_minor</item>
+        <item name="windowTranslucentStatus">opaque</item>
+    </style>
+    <style name="Theme.Dark.Immersion" parent="@style/Theme.Dark.NoTitle">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="Theme.DayNight.Immersion" parent="@style/Theme.DayNight.NoTitle">
+        <item name="android:windowBackground">@color/main_bg_color</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="immersionMenuEnabled">true</item>
+    </style>
+    <style name="Theme.DayNight.NoTitle.Transparent" parent="@style/Theme.Dark.NoTitle">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="Theme.DayNight.Updater" parent="@style/Theme.DayNight.NoTitle">
+        <item name="android:windowBackground">@color/page_back_color</item>
+        <item name="android:navigationBarColor">@color/main_bg_color</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="recyclerViewCardStyle">@style/RecyclerViewCardStyle.DayNight</item>
+    </style>
+    <style name="Theme.DayNight.White" parent="@style/Theme.DayNight">
+        <item name="android:windowBackground">@color/page_back_color</item>
+        <item name="android:actionBarStyle">@style/Widget.ActionBar</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="bottomMenuMode">bottom</item>
+        <item name="contentAutoFitSystemWindow">false</item>
+        <item name="recyclerViewCardStyle">@style/RecyclerViewCardStyle.DayNight</item>
+        <item name="responsiveActionMenuViewStyle">@style/Theme.menu</item>
+        <item name="windowActionBarOverlay">true</item>
+        <item name="windowExtraPaddingApplyToContentEnable">true</item>
+        <item name="windowExtraPaddingHorizontalEnable">true</item>
+        <item name="windowSplitActionBar">true</item>
+    </style>
+    <style name="Theme.Light.FloatingWindow" parent="@style/Theme.Light">
+        <item name="android:windowBackground">@drawable/miuix_appcompat_floating_window_bg_light</item>
+        <item name="android:windowIsTranslucent">@bool/miuix_appcompat_floating_window_is_translucent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:actionModeBackground">@drawable/miuix_appcompat_floating_action_mode_bg_light</item>
+        <item name="android:actionBarSize">@dimen/miuix_appcompat_action_bar_floating_height</item>
+        <item name="android:actionModeSplitBackground">@drawable/miuix_appcompat_floating_action_bar_split_bg_light</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="actionBarExpandBackground">@drawable/miuix_appcompat_floating_action_bar_split_bg_expanded_light</item>
+        <item name="actionBarFloatingMaskColor">@color/miuix_appcompat_floating_window_bg_color_light</item>
+        <item name="actionBarSplitBackground">@drawable/miuix_appcompat_floating_action_bar_split_bg_light</item>
+        <item name="actionbarSearchMaskColor">@color/miuix_appcompat_floating_action_bar_search_mask_color_light</item>
+        <item name="isMiuixFloatingTheme">true</item>
+        <item name="listMenuBackground">@drawable/miuix_appcompat_floating_list_menu_bg_light</item>
+        <item name="miuixAppcompatColorPrimary">@color/miuix_appcompat_floating_primary_color_light</item>
+        <item name="miuixAppcompatFloatingWindowBorderColor">@color/miuix_appcompat_floating_window_border_color_light</item>
+        <item name="windowFixedHeightMajor">@dimen/miuix_appcompat_floating_window_fixed_height_major</item>
+        <item name="windowFixedHeightMinor">@dimen/miuix_appcompat_floating_window_fixed_height_minor</item>
+        <item name="windowFixedWidthMajor">@dimen/miuix_appcompat_floating_window_fixed_width_major</item>
+        <item name="windowFixedWidthMinor">@dimen/miuix_appcompat_floating_window_fixed_width_minor</item>
+        <item name="windowFloating">@bool/miuix_appcompat_window_floating</item>
+        <item name="windowFullHeightMajor">@dimen/miuix_appcompat_dialog_full_height_major</item>
+        <item name="windowMaxHeightMajor">@dimen/miuix_appcompat_dialog_max_height_major</item>
+        <item name="windowMaxHeightMinor">@dimen/miuix_appcompat_dialog_max_height_minor</item>
+        <item name="windowMaxWidthMajor">@dimen/miuix_appcompat_dialog_max_width_major</item>
+        <item name="windowMaxWidthMinor">@dimen/miuix_appcompat_dialog_max_width_minor</item>
+        <item name="windowTranslucentStatus">opaque</item>
+    </style>
+    <style name="Theme.New.Updater.DayNight" parent="@style/Theme.DayNight">
+        <item name="android:windowBackground">@color/page_back_color</item>
+        <item name="android:navigationBarColor">@color/page_back_color</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="actionBarButtonMaterial">true</item>
+        <item name="actionBarTitleEnableEllipsis">true</item>
+        <item name="bgBlurOptions">splitActionBar</item>
+        <item name="contentAutoFitSystemWindow">false</item>
+        <item name="endActionMenuEnabled">true</item>
+        <item name="menuBlurOptions">overflowMenu</item>
+        <item name="windowActionBarOverlay">true</item>
+        <item name="windowExtraPaddingApplyToContentEnable">true</item>
+        <item name="windowExtraPaddingHorizontalEnable">true</item>
+        <item name="windowSplitActionBar">true</item>
+    </style>
+    <style name="Base.V28.Theme.AppCompat" parent="@style/Base.V26.Theme.AppCompat">
+        <item name="dialogCornerRadius">?android:dialogCornerRadius</item>
+    </style>
+    <style name="Base.V28.Theme.AppCompat.Light" parent="@style/Base.V26.Theme.AppCompat.Light">
+        <item name="dialogCornerRadius">?android:dialogCornerRadius</item>
+    </style>
+</resources>

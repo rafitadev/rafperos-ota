@@ -1,0 +1,178 @@
+version: 2.10.0
+apkFileName: Updater.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 27
+  targetSdkVersion: 36
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 977
+  versionName: 9.7.7
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  play-services-basement.properties: 8
+  firebase-measurement-connector.properties: 8
+  play-services-stats.properties: 8
+  firebase-iid-interop.properties: 8
+  messaging_event_extension.proto: 8
+  client_analytics.proto: 8
+  play-services-cloud-messaging.properties: 8
+  messaging_event.proto: 8
+  play-services-tasks.properties: 8
+  firebase-encoders-json.properties: 8
+  play-services-base.properties: 8
+  firebase-encoders.properties: 8
+  firebase-encoders-proto.properties: 8
+  DebugProbesKt.bin: 8
+  javax/xml/bind/Messages.properties: 8
+  javax/xml/bind/helpers/Messages.properties: 8
+  javax/xml/bind/util/Messages.properties: 8
+  miui/process/IForegroundInfoListener.aidl: 8
+  miui/process/ForegroundInfo.aidl: 8
+  com/sun/xml/bind/Messages_ja.properties: 8
+  com/sun/xml/bind/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/Messages_ko.properties: 8
+  com/sun/xml/bind/Messages_fr.properties: 8
+  com/sun/xml/bind/Messages_it.properties: 8
+  com/sun/xml/bind/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/Messages.properties: 8
+  com/sun/xml/bind/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/Messages_de.properties: 8
+  com/sun/xml/bind/Messages_es.properties: 8
+  com/sun/xml/bind/marshaller/Messages_ja.properties: 8
+  com/sun/xml/bind/marshaller/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/marshaller/Messages_ko.properties: 8
+  com/sun/xml/bind/marshaller/Messages_fr.properties: 8
+  com/sun/xml/bind/marshaller/Messages_it.properties: 8
+  com/sun/xml/bind/marshaller/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/marshaller/Messages.properties: 8
+  com/sun/xml/bind/marshaller/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/marshaller/Messages_de.properties: 8
+  com/sun/xml/bind/marshaller/Messages_es.properties: 8
+  com/sun/xml/bind/api/Messages_ja.properties: 8
+  com/sun/xml/bind/api/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/api/Messages_ko.properties: 8
+  com/sun/xml/bind/api/Messages_fr.properties: 8
+  com/sun/xml/bind/api/Messages_it.properties: 8
+  com/sun/xml/bind/api/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/api/Messages.properties: 8
+  com/sun/xml/bind/api/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/api/Messages_de.properties: 8
+  com/sun/xml/bind/api/Messages_es.properties: 8
+  com/sun/xml/bind/v2/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/Messages_it.properties: 8
+  com/sun/xml/bind/v2/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/Messages.properties: 8
+  com/sun/xml/bind/v2/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/Messages_de.properties: 8
+  com/sun/xml/bind/v2/Messages_es.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_it.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_de.properties: 8
+  com/sun/xml/bind/v2/model/annotation/Messages_es.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_it.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_de.properties: 8
+  com/sun/xml/bind/v2/model/impl/Messages_es.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_it.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_de.properties: 8
+  com/sun/xml/bind/v2/runtime/Messages_es.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_it.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_de.properties: 8
+  com/sun/xml/bind/v2/runtime/reflect/Messages_es.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_it.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_de.properties: 8
+  com/sun/xml/bind/v2/runtime/property/Messages_es.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_it.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_de.properties: 8
+  com/sun/xml/bind/v2/runtime/unmarshaller/Messages_es.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_ja.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_ko.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_fr.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_it.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_de.properties: 8
+  com/sun/xml/bind/v2/schemagen/Messages_es.properties: 8
+  com/sun/xml/bind/v2/schemagen/xmlschema/xmlschema-for-jaxb.rng: 8
+  com/sun/xml/bind/unmarshaller/Messages_ja.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_zh_CN.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_ko.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_fr.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_it.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_zh_TW.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_pt_BR.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_de.properties: 8
+  com/sun/xml/bind/unmarshaller/Messages_es.properties: 8
+  com/android/updater/IUpdateObserver.aidl: 8
+  com/android/updater/IUpdater.aidl: 8
+  com/android/updater/UpdateInfo.aidl: 0
+  com/android/updater/cota/bean/CotaServerInfo.aidl: 0
+  com/android/updater/xms/bean/XmsDto.aidl: 0
+  com/android/updater/apex/bean/ApexServerInfo.aidl: 0
+doNotCompress:
+- resources.arsc
+- classes.dex
+- webp
+- png
+- ogg
+- META-INF/services/d3.r
+- META-INF/services/Y2.I
+- lib/arm64-v8a/libdatastore_shared_counter.so
+- lib/arm64-v8a/libmievent.so
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm

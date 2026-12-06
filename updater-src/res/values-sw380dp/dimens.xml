@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="focus_flip_height">74.22998dip</dimen>
+    <dimen name="focus_height">87.899994dip</dimen>
+    <dimen name="focus_logo_flip_height">21.48999dip</dimen>
+    <dimen name="focus_logo_flip_margin_left">13.669983dip</dimen>
+    <dimen name="focus_logo_flip_margin_top">17.579987dip</dimen>
+    <dimen name="focus_logo_flip_width">173.85dip</dimen>
+    <dimen name="focus_logo_height">29.299988dip</dimen>
+    <dimen name="focus_logo_margin_left">15.629974dip</dimen>
+    <dimen name="focus_logo_margin_top">17.579987dip</dimen>
+    <dimen name="focus_logo_width">194.35999dip</dimen>
+    <dimen name="focus_summary_flip_margin_top">1.9499817dip</dimen>
+    <dimen name="focus_summary_margin_top">4.8799744dip</dimen>
+    <dimen name="focus_textsize">13.669983dip</dimen>
+</resources>

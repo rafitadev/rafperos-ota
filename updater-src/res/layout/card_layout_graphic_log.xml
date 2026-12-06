@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/graphic_cl" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.android.updater.widget.LinkTextView android:textSize="@dimen/text_size_14" android:textColor="@color/changelog_card_text_color" android:id="@id/graphic_content" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/changelog_card_item_margin_horizontal" android:layout_marginEnd="@dimen/changelog_card_item_margin_horizontal" />
+    <com.miui.support.cardview.CardView android:layout_gravity="center" android:id="@id/graphic_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/changelog_card_small_paragraph_spacing" android:layout_marginStart="@dimen/changelog_card_item_margin_horizontal" android:layout_marginEnd="@dimen/changelog_card_item_margin_horizontal" app:cardBackgroundColor="@android:color/white" app:cardCornerRadius="@dimen/image_radius" app:cardElevation="0.0dip">
+        <ImageView android:id="@id/graphic_image" android:background="@color/day_night_button_background" android:layout_width="fill_parent" android:layout_height="fill_parent" android:adjustViewBounds="true" android:contentDescription="@string/accessibility_image" />
+    </com.miui.support.cardview.CardView>
+</LinearLayout>

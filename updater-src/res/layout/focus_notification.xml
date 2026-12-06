@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/focus_rl" android:background="@drawable/focus_background" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/focus_img" android:layout_width="@dimen/focus_logo_width" android:layout_height="@dimen/focus_logo_height" android:layout_marginTop="@dimen/focus_logo_margin_top" android:src="@drawable/focus_noti_logo" android:scaleType="centerCrop" android:contentDescription="Xiaomi Hyper OS2" android:layout_marginStart="@dimen/focus_logo_margin_left" />
+    <TextView android:textSize="@dimen/focus_textsize" android:textColor="@color/focus_text_start_color" android:ellipsize="end" android:id="@id/focus_tv_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/focus_summary_margin_top" android:text="@string/focus_notification_content" android:maxLines="1" android:layout_below="@id/focus_img" android:fontFamily="sans-serif-condensed-medium" android:layout_marginStart="@dimen/focus_logo_margin_left" android:layout_marginEnd="@dimen/focus_logo_margin_left" />
+</RelativeLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<misearch
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <items>
+        <item>
+            <id>1</id>
+            <title>resource_updater</title>
+            <package>com.android.updater</package>
+            <class>com.android.updater.MainActivity</class>
+            <keywords>keywords_updater</keywords>
+            <drawable>android.resource://com.android.settings/drawable/com_android_updater</drawable>
+        </item>
+        <item>
+            <id>3</id>
+            <title>resource_auto_setting</title>
+            <package>com.android.updater</package>
+            <class>com.android.updater.UpdateSettingActivity</class>
+            <keywords>keywords_auto_setting</keywords>
+            <drawable>android.resource://com.android.settings/drawable/com_android_updater</drawable>
+        </item>
+    </items>
+</misearch>

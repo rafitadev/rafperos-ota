@@ -1,0 +1,859 @@
+.class public LB2/F1;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        LB2/F1$b;,
+        LB2/F1$c;
+    }
+.end annotation
+
+
+# instance fields
+.field public final a:I
+
+.field public final b:I
+
+.field public final c:I
+
+.field public final d:I
+
+.field public final e:I
+
+.field private f:Ljava/lang/Object;
+
+.field private g:Ljava/lang/Boolean;
+
+.field private h:Ljava/util/concurrent/atomic/AtomicReference;
+
+.field private i:LB2/a$a;
+
+.field private final j:Ljava/util/concurrent/CopyOnWriteArraySet;
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 1
+
+    .line 2
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, -0x1
+
+    .line 3
+    iput v0, p0, LB2/F1;->a:I
+
+    const/4 v0, -0x2
+
+    .line 4
+    iput v0, p0, LB2/F1;->b:I
+
+    const/4 v0, -0x3
+
+    .line 5
+    iput v0, p0, LB2/F1;->c:I
+
+    const/4 v0, -0x4
+
+    .line 6
+    iput v0, p0, LB2/F1;->d:I
+
+    const/4 v0, -0x5
+
+    .line 7
+    iput v0, p0, LB2/F1;->e:I
+
+    .line 8
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    iput-object v0, p0, LB2/F1;->g:Ljava/lang/Boolean;
+
+    .line 9
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicReference;-><init>()V
+
+    iput-object v0, p0, LB2/F1;->h:Ljava/util/concurrent/atomic/AtomicReference;
+
+    .line 10
+    new-instance v0, Ljava/util/concurrent/CopyOnWriteArraySet;
+
+    invoke-direct {v0}, Ljava/util/concurrent/CopyOnWriteArraySet;-><init>()V
+
+    iput-object v0, p0, LB2/F1;->j:Ljava/util/concurrent/CopyOnWriteArraySet;
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(LB2/F1$a;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, LB2/F1;-><init>()V
+
+    return-void
+.end method
+
+.method public static d()LB2/F1;
+    .locals 1
+
+    invoke-static {}, LB2/F1$b;->a()LB2/F1;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final a(I)I
+    .locals 3
+
+    const-string v0, "HwKaMgr"
+
+    :try_start_0
+    invoke-virtual {p0}, LB2/F1;->i()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const-string p1, "[Proxy] not support modem keep alive when stop tcp monitor register"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x1
+
+    return p1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v1, p0, LB2/F1;->f:Ljava/lang/Object;
+
+    if-nez v1, :cond_1
+
+    const-string p1, "[Proxy] TelephonyManagerEx does not exist when stop tcp monitor register"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x5
+
+    return p1
+
+    :cond_1
+    const-string v2, "stopTcpMonitorRegister"
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    filled-new-array {p1}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {v1, v2, p1}, LB2/J;->e(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of v1, p1, Ljava/lang/Integer;
+
+    if-eqz v1, :cond_2
+
+    check-cast p1, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p1
+
+    :cond_2
+    const/4 p1, -0x3
+
+    return p1
+
+    :goto_0
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "[Proxy] exception occurred in stopping tcp monitor register, exception: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v0, p1}, Lh2/e;->E(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x4
+
+    return p1
+.end method
+
+.method public final b(Ljava/lang/String;ILjava/lang/String;II)I
+    .locals 3
+
+    const-string v0, "HwKaMgr"
+
+    :try_start_0
+    invoke-virtual {p0}, LB2/F1;->i()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const-string p1, "[Proxy] not support modem keep alive when start tcp monitor register"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x1
+
+    return p1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    invoke-static {p3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    if-ltz p2, :cond_4
+
+    const v1, 0xffff
+
+    if-gt p2, v1, :cond_4
+
+    if-ltz p4, :cond_4
+
+    if-le p4, v1, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v1, p0, LB2/F1;->f:Ljava/lang/Object;
+
+    if-nez v1, :cond_2
+
+    const-string p1, "[Proxy] TelephonyManagerEx does not exist when start tcp monitor register"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x5
+
+    return p1
+
+    :cond_2
+    const-string v2, "startTcpMonitorRegister"
+
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p2
+
+    invoke-static {p4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p4
+
+    invoke-static {p5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p5
+
+    filled-new-array {p1, p2, p3, p4, p5}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {v1, v2, p1}, LB2/J;->e(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of p2, p1, Ljava/lang/Integer;
+
+    if-eqz p2, :cond_3
+
+    check-cast p1, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    return p1
+
+    :cond_3
+    const/4 p1, -0x3
+
+    return p1
+
+    :cond_4
+    :goto_0
+    const-string p1, "[Proxy] illegal ip address/port when start tcp monitor register"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const/4 p1, -0x2
+
+    return p1
+
+    :goto_1
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p3, "[Proxy] exception occurred in starting tcp monitor register, exception: "
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v0, p1}, Lh2/e;->E(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x4
+
+    return p1
+.end method
+
+.method public c(Ljava/lang/String;ILjava/lang/String;III)I
+    .locals 9
+
+    const-string v0, "HwKaMgr"
+
+    :try_start_0
+    invoke-virtual {p0}, LB2/F1;->i()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const-string p1, "[Proxy] not support modem keep alive when start tcp keep alive"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x1
+
+    return p1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    :cond_0
+    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    invoke-static {p3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    if-ltz p2, :cond_4
+
+    const v1, 0xffff
+
+    if-gt p2, v1, :cond_4
+
+    if-ltz p4, :cond_4
+
+    if-le p4, v1, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    iget-object v1, p0, LB2/F1;->f:Ljava/lang/Object;
+
+    if-nez v1, :cond_2
+
+    const-string p1, "[Proxy] TelephonyManagerEx does not exist when start tcp keep alive"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x5
+
+    return p1
+
+    :cond_2
+    const-string v2, "startTcpKeepAlive"
+
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    invoke-static {p4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    invoke-static {p5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v7
+
+    invoke-static {p6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v8
+
+    move-object v3, p1
+
+    move-object v5, p3
+
+    filled-new-array/range {v3 .. v8}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {v1, v2, p1}, LB2/J;->e(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of p2, p1, Ljava/lang/Integer;
+
+    if-eqz p2, :cond_3
+
+    check-cast p1, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    return p1
+
+    :cond_3
+    const/4 p1, -0x3
+
+    return p1
+
+    :cond_4
+    :goto_0
+    const-string p1, "[Proxy] illegal ip address/port when start tcp keep alive"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const/4 p1, -0x2
+
+    return p1
+
+    :goto_1
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p3, "[Proxy] exception occurred in starting tcp keep alive, exception: "
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v0, p1}, Lh2/e;->E(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x4
+
+    return p1
+.end method
+
+.method public e()Ljava/lang/Integer;
+    .locals 1
+
+    iget-object v0, p0, LB2/F1;->h:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    return-object v0
+.end method
+
+.method public f()V
+    .locals 5
+
+    const-string v0, "HwKaMgr"
+
+    :try_start_0
+    invoke-static {}, LB2/B4;->b()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1}, LB2/l4;->k(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const-string v1, "[Proxy] NO XMSF NO Support"
+
+    invoke-static {v1}, Lh2/e;->p(Ljava/lang/String;)V
+
+    return-void
+
+    :catchall_0
+    move-exception v1
+
+    goto/16 :goto_0
+
+    :cond_0
+    sget-object v1, Landroid/os/Build;->PRODUCT:Ljava/lang/String;
+
+    const-string v2, "xuanyuan"
+
+    invoke-static {v1, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    return-void
+
+    :cond_1
+    const-string v1, "miui.telephony.TelephonyManagerEx"
+
+    const-string v2, "getDefault"
+
+    const/4 v3, 0x0
+
+    new-array v4, v3, [Ljava/lang/Object;
+
+    invoke-static {v1, v2, v4}, LB2/J;->g(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    iput-object v1, p0, LB2/F1;->f:Ljava/lang/Object;
+
+    if-nez v1, :cond_2
+
+    const-string v1, "[Proxy] TelephonyManagerEx does not exist"
+
+    invoke-static {v0, v1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_2
+    const-string v2, "isModemTcpKaSupported"
+
+    new-array v4, v3, [Ljava/lang/Object;
+
+    invoke-static {v1, v2, v4}, LB2/J;->e(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    instance-of v2, v1, Ljava/lang/Boolean;
+
+    if-eqz v2, :cond_3
+
+    check-cast v1, Ljava/lang/Boolean;
+
+    iput-object v1, p0, LB2/F1;->g:Ljava/lang/Boolean;
+
+    :cond_3
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "[Proxy] hardware heartbeat supportability:"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, LB2/F1;->g:Ljava/lang/Boolean;
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    iget-object v1, p0, LB2/F1;->g:Ljava/lang/Boolean;
+
+    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4
+
+    new-instance v1, LB2/F1$a;
+
+    invoke-direct {v1, p0}, LB2/F1$a;-><init>(LB2/F1;)V
+
+    iput-object v1, p0, LB2/F1;->i:LB2/a$a;
+
+    iget-object v2, p0, LB2/F1;->f:Ljava/lang/Object;
+
+    const-string v4, "registerModemTcpKaCallback"
+
+    filled-new-array {v1}, [Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v2, v4, v1}, LB2/J;->e(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_4
+    iget-object v1, p0, LB2/F1;->f:Ljava/lang/Object;
+
+    const-string v2, "getTcpKeepAliveFeatureSupportVersion"
+
+    new-array v3, v3, [Ljava/lang/Object;
+
+    invoke-static {v1, v2, v3}, LB2/J;->e(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    instance-of v2, v1, Ljava/lang/Integer;
+
+    if-eqz v2, :cond_5
+
+    check-cast v1, Ljava/lang/Integer;
+
+    iget-object v2, p0, LB2/F1;->h:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v2, v1}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_1
+
+    :goto_0
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "[Proxy] exception occurred when proxy TME init, exception: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lh2/e;->E(Ljava/lang/String;Ljava/lang/String;)V
+
+    :cond_5
+    :goto_1
+    return-void
+.end method
+
+.method protected g(LB2/F1$c;)V
+    .locals 1
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, LB2/F1;->j:Ljava/util/concurrent/CopyOnWriteArraySet;
+
+    invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArraySet;->add(Ljava/lang/Object;)Z
+
+    return-void
+.end method
+
+.method protected h(Ljava/lang/String;)V
+    .locals 2
+
+    iget-object v0, p0, LB2/F1;->j:Ljava/util/concurrent/CopyOnWriteArraySet;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArraySet;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, LB2/F1$c;
+
+    invoke-interface {v1, p1}, LB2/F1$c;->a(Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_0
+    return-void
+.end method
+
+.method public i()Z
+    .locals 1
+
+    iget-object v0, p0, LB2/F1;->g:Ljava/lang/Boolean;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public j(I)I
+    .locals 3
+
+    const-string v0, "HwKaMgr"
+
+    :try_start_0
+    invoke-virtual {p0}, LB2/F1;->i()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    const-string p1, "[Proxy] not support modem keep alive when stop tcp keep alive"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x1
+
+    return p1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v1, p0, LB2/F1;->f:Ljava/lang/Object;
+
+    if-nez v1, :cond_1
+
+    const-string p1, "[Proxy] TelephonyManagerEx does not exist when stop tcp keep alive"
+
+    invoke-static {v0, p1}, Lh2/e;->q(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x5
+
+    return p1
+
+    :cond_1
+    const-string v2, "stopTcpKeepAlive"
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    filled-new-array {p1}, [Ljava/lang/Object;
+
+    move-result-object p1
+
+    invoke-static {v1, v2, p1}, LB2/J;->e(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    instance-of v1, p1, Ljava/lang/Integer;
+
+    if-eqz v1, :cond_2
+
+    check-cast p1, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return p1
+
+    :cond_2
+    const/4 p1, -0x3
+
+    return p1
+
+    :goto_0
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "[Proxy] exception occurred in stopping tcp keep alive, exception: "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v0, p1}, Lh2/e;->E(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 p1, -0x4
+
+    return p1
+.end method
+
+.method public k()Z
+    .locals 3
+
+    iget-object v0, p0, LB2/F1;->h:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    if-nez v0, :cond_0
+
+    return v1
+
+    :cond_0
+    iget-object v0, p0, LB2/F1;->h:Ljava/util/concurrent/atomic/AtomicReference;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    const/4 v2, 0x1
+
+    if-lt v0, v2, :cond_1
+
+    move v1, v2
+
+    :cond_1
+    return v1
+.end method

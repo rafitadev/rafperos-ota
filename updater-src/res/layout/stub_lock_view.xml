@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/lock_view" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/lock_logo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="100.0dip" android:src="@drawable/new_lock_view" android:contentDescription="@null" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <miuix.appcompat.widget.TextView android:textSize="@dimen/text_size_42px" android:textColor="@color/lock_text_color" android:gravity="center" android:id="@id/warning_text1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/current_log_title_margin_top" android:text="@string/log_status_locked_info" android:layout_marginStart="28.0dip" android:layout_marginEnd="28.0dip" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/lock_logo" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,14 @@
+.class public interface abstract LE1/t;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# virtual methods
+.method public abstract a(Ljava/lang/Object;I)V
+.end method
+
+.method public abstract b(Ljava/lang/Object;LE1/i;)V
+.end method
+
+.method public abstract d(Ljava/lang/Object;)V
+.end method

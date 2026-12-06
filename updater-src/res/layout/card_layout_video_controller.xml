@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/transparent_80_black" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageButton android:id="@id/pause" style="@android:style/MediaButton.Play" />
+    <TextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:textColor="@color/media_control_text" android:id="@id/time_current" android:layout_width="@dimen/video_controller_time_width" android:layout_height="wrap_content" />
+    <SeekBar android:id="@id/media_controller_progress" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxHeight="@dimen/video_controller_seek_bar_height" android:progressDrawable="@drawable/video_progressbar" android:minHeight="@dimen/video_controller_seek_bar_height" android:layout_weight="1.0" android:layout_marginStart="@dimen/video_controller_seek_bar_margin" android:layout_marginEnd="@dimen/video_controller_seek_bar_margin" />
+    <TextView android:textSize="@dimen/text_size_12" android:textStyle="bold" android:textColor="@color/media_control_text" android:id="@id/time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="@dimen/video_controller_time_margin" />
+</LinearLayout>

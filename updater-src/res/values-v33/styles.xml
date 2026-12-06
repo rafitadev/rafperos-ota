@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CollapseSubtitleStyle">
+        <item name="android:textAppearance">@style/Miuix.AppCompat.TextAppearance.WindowTitle.Subtitle</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="CollapseTitleStyle">
+        <item name="android:textAppearance">@style/Miuix.AppCompat.TextAppearance.WindowTitle</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+        <item name="smallTextSize">@dimen/miuix_font_size_headline1</item>
+    </style>
+    <style name="ExpandSubtitleStyle">
+        <item name="android:textAppearance">@style/Miuix.AppCompat.TextAppearance.WindowTitle.Subtitle.Expand</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="ExpandTitleStyle">
+        <item name="android:textAppearance">@style/Miuix.AppCompat.TextAppearance.WindowTitle.Expand</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="MediumSubtitleStyle">
+        <item name="android:textAppearance">@style/Miuix.AppCompat.TextAppearance.WindowTitle.Subtitle.Medium</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="MediumTitleStyle">
+        <item name="android:textAppearance">@style/Miuix.AppCompat.TextAppearance.WindowTitle.Medium</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+    <style name="Miuix.AppCompat.TextAppearance.WindowTitle" parent="@style/Miuix.AppCompat.TextAppearance">
+        <item name="android:textSize">@dimen/miuix_appcompat_title_text_size</item>
+        <item name="android:textColor">?actionBarTitleColor</item>
+        <item name="android:fontFamily">@string/miuix_font_style_misans_medium_font_family</item>
+        <item name="android:fallbackLineSpacing">true</item>
+    </style>
+    <style name="Widget.ActionBarButtonTextStyle" parent="@style/Widget">
+        <item name="android:textAppearance">@style/Miuix.AppCompat.TextAppearance.Widget.ActionButton</item>
+        <item name="android:textSize">@dimen/miuix_appcompat_small_fixed_text_size</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center|top</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">0.0dip</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:singleLine">false</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:shadowDx">0.0</item>
+        <item name="android:shadowDy">1.0</item>
+        <item name="android:shadowRadius">1.0</item>
+        <item name="android:hyphenationFrequency">fullFast</item>
+    </style>
+</resources>

@@ -43,6 +43,7 @@ updater/                       <- the patched Updater, exactly what gets flashed
   files/Updater.apk            <-   patched stock HyperOS Updater (reads ota/ginkgo.json)
   files/*.xml                  <-   privapp + hidden-API allowlists
   CHANGELOG.md                 <-   release notes (used as the GitHub Release text)
+updater-src/                   <- the Updater APK extracted with apktool (smali + resources), editable and rebuildable
 .github/workflows/
   release-updater.yml          <- builds the flashable zip from updater/ and publishes the release
 ```
@@ -211,14 +212,14 @@ git add ota/lavender.json && git commit -m "Add lavender" && git push
 (for example `uber-apk-signer`), plus your own keystore:
 
 ```bash
-# 1. decompile the APK from this repo (updater/files/Updater.apk)
-java -jar apktool.jar d -f -o upd updater/files/Updater.apk
+# 1. the decompiled app is already in this repo: updater-src/   (to start from the APK instead:
+#    java -jar apktool.jar d -f -o upd updater/files/Updater.apk )
 
 # 2. swap the JSON name in every place it appears (3 occurrences)
-grep -rl "ota/ginkgo.json" upd/smali | xargs sed -i 's#/ota/ginkgo\.json#/ota/lavender.json#g'
+grep -rl "ota/ginkgo.json" updater-src/smali | xargs sed -i 's#/ota/ginkgo\.json#/ota/lavender.json#g'
 
 # 3. rebuild and sign (use the SAME keystore for every build, see "Security")
-java -jar apktool.jar b -o Updater_unsigned.apk upd
+java -jar apktool.jar b -o Updater_unsigned.apk updater-src
 java -jar uber-apk-signer.jar -a Updater_unsigned.apk -o signed \
      --ks my.jks --ksAlias my_alias --ksPass '***' --ksKeyPass '***' --allowResign
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:paddingStart="4.0dip" android:paddingEnd="4.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/light_gray_button_background_16" />
+    <item android:drawable="@drawable/btn_fg_click_16" />
+</layer-list>

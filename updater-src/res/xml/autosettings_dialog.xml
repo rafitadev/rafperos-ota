@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory>
+        <CheckBoxPreference android:title="@string/mobile_download" android:key="mobile_download" android:summary="@string/mobile_download_sum" />
+        <miuix.preference.TextPreference android:title="@string/mobile_download_start_time" android:key="mobile_download_start_time" android:dependency="mobile_download" />
+        <miuix.preference.TextPreference android:title="@string/mobile_download_end_time" android:key="mobile_download_end_time" android:dependency="mobile_download" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/image" android:layout_width="fill_parent" android:layout_height="@dimen/tip_image_height" android:layout_marginTop="@dimen/tip_image_margin_top" android:scaleType="fitXY" android:adjustViewBounds="true" android:cropToPadding="true" android:minHeight="@dimen/tip_image_height" android:contentDescription="@string/accessibility_image" android:layout_marginStart="@dimen/tip_image_margin_start" android:layout_marginEnd="@dimen/tip_image_margin_start" />
+        <LinearLayout android:id="@id/title_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tip_icon_margin_top" android:layout_marginStart="@dimen/tip_icon_margin_start" android:layout_marginEnd="@dimen/tip_icon_margin_start">
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/icon" android:layout_width="@dimen/tip_icon_width" android:layout_height="@dimen/tip_icon_width" android:contentDescription="@null" />
+            <TextView android:textSize="@dimen/tip_title_text_size" android:textColor="@color/card_title_black" android:layout_gravity="center_vertical" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/on_checking" android:layout_marginStart="@dimen/tip_title_margin_start" />
+        </LinearLayout>
+        <TextView android:textSize="@dimen/tip_content_text_size" android:textColor="@color/tip_content_color" android:id="@id/content" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/tip_content_margin_top" android:lineSpacingExtra="@dimen/tip_content_line_space" android:layout_marginStart="@dimen/tip_content_margin_start" android:layout_marginEnd="@dimen/tip_content_margin_start" />
+        <TextView android:textSize="@dimen/tip_btn_text_size" android:textColor="@color/tip_practice_color" android:id="@id/practice_text" android:paddingTop="@dimen/tip_practice_padding_top" android:paddingBottom="@dimen/tip_practice_padding_top" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="@dimen/tip_practice_padding_arrow" android:drawableEnd="@drawable/tip_arrow" android:layout_marginStart="@dimen/tip_content_margin_start" />
+    </LinearLayout>
+</ScrollView>

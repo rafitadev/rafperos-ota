@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:viewportWidth="920.0" android:viewportHeight="1420.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/miui_back_color" android:pathData="M46,0L874,0A46,46 0,0 1,920 46L920,1374A46,46 0,0 1,874 1420L46,1420A46,46 0,0 1,0 1374L0,46A46,46 0,0 1,46 0z" />
+</vector>

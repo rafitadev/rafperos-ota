@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="@dimen/card_padding_top" android:paddingBottom="@dimen/card_padding_bottom" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/changelog_card_item_margin_horizontal" android:paddingEnd="@dimen/changelog_card_item_margin_horizontal"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/store_title_textSize" android:textColor="@color/day_night_black" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-light" />
+    <TextView android:textSize="@dimen/text_size_14" android:textColor="@color/day_night_black" android:id="@id/summary" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/store_summery_margin_top" android:lineSpacingExtra="@dimen/card_text_line_space" android:textDirection="locale" />
+</LinearLayout>

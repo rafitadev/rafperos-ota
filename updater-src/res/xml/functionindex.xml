@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<functionindex
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <items>
+        <item>
+            <id>2</id>
+            <resource_name>resource_updater_settings</resource_name>
+            <package>com.android.updater</package>
+            <class>com.android.updater.MainActivity</class>
+            <keywords>keywords_updater_settings</keywords>
+            <drawable>android.resource://com.android.settings/drawable/com_android_updater</drawable>
+            <path>path_updater_settings</path>
+            <is_setting>true</is_setting>
+        </item>
+    </items>
+</functionindex>

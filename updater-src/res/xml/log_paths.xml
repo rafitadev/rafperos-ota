@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-cache-path name="market_external_cache_log" path="MIUI/debug_log/com.android.updater/" />
+    <external-files-path name="market_external-files_log" path="MIUI/debug_log/com.android.updater/" />
+</paths>

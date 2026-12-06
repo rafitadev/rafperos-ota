@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="backup_data_img_bottom">381.4453dip</dimen>
+    <dimen name="backup_data_title_bottom">314.54688dip</dimen>
+    <item type="dimen" name="bottom_guide_line">0.788148</item>
+    <dimen name="card_icon_width">34.0dip</dimen>
+    <dimen name="card_layout_left">0.0dip</dimen>
+    <item type="dimen" name="card_top_guide_line">0.107728</item>
+    <item type="dimen" name="card_top_guide_line_125">0.075</item>
+    <dimen name="check_btn_margin_bottom">28.0dip</dimen>
+    <dimen name="ic_logo_android12_white_left">26.669983dip</dimen>
+    <item type="dimen" name="icon_container_bias">0.60655</item>
+    <dimen name="log_icon_show_icon_height">34.0dip</dimen>
+    <dimen name="log_icon_show_icon_space">8.0dip</dimen>
+    <dimen name="miui_black_text_logo_margin_top">36.049988dip</dimen>
+    <dimen name="miui_latest_version_margin_bottom">15.269989dip</dimen>
+    <dimen name="miui_logo_back_viewpager_offset">136.0dip</dimen>
+    <dimen name="miui_logo_in_new_margin_top">108.0dip</dimen>
+    <dimen name="miui_small_ball_margin_top">155.0dip</dimen>
+    <dimen name="miui_view_full_log_margin_start">30.0dip</dimen>
+    <dimen name="miui_white_text_logo_margin_top">121.0dip</dimen>
+    <dimen name="os_logo_back_viewpager_offset">125.0dip</dimen>
+    <dimen name="size_7_66">12.0dip</dimen>
+    <dimen name="switch_system_version_img_bottom">381.4453dip</dimen>
+    <dimen name="switch_system_version_title_bottom">314.54688dip</dimen>
+    <dimen name="text_link_margin_bottom">120.0dip</dimen>
+    <dimen name="text_link_margin_bottom_15">182.0dip</dimen>
+    <dimen name="text_link_margin_bottom_large">140.0dip</dimen>
+    <dimen name="text_size_13p3">14.0dip</dimen>
+    <dimen name="text_size_16p7">18.0dip</dimen>
+    <item type="dimen" name="title_in_no_bias">0.361663</item>
+    <item type="dimen" name="title_in_no_bias_125">0.354</item>
+    <item type="dimen" name="top_guide_line">0.1555555</item>
+    <item type="dimen" name="view_full_bias">0.88056</item>
+    <dimen name="welcome_title_margin_start">116.0dip</dimen>
+    <dimen name="welcome_title_margin_start_15">116.0dip</dimen>
+</resources>

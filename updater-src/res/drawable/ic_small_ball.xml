@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:autoMirrored="true" android:viewportWidth="201.0" android:viewportHeight="201.0" xmlns:aapt="http://schemas.android.com/aapt"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#fff7d1ce" android:pathData="M100.5,100.5m100.5,-0a100.5,100.5 0,1 1,-201 -0a100.5,100.5 0,1 1,201 -0" android:fillAlpha="0.95" />
+    <path android:fillColor="@drawable/$ic_small_ball__0" android:pathData="M100.5,100.5m100.5,-0a100.5,100.5 0,1 1,-201 -0a100.5,100.5 0,1 1,201 -0" />
+</vector>

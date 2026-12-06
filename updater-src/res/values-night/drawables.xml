@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="drawable" name="V15_arrow">@drawable/arrow_dark</item>
+    <item type="drawable" name="V15_no_arrow">@drawable/arrow_no_dark</item>
+    <item type="drawable" name="action_bar_back">@drawable/miuix_action_icon_back_dark</item>
+    <item type="drawable" name="action_button_share">@drawable/miuix_appcompat_action_button_share_dark</item>
+    <item type="drawable" name="action_mode_immersion_more">@drawable/miuix_action_icon_immersion_more_dark</item>
+    <item type="drawable" name="ic_share">@drawable/ic_share_dark</item>
+    <item type="drawable" name="miuix_appcompat_action_bar_navigator_switch">@drawable/miuix_action_icon_navigator_switch_dark</item>
+    <item type="drawable" name="miuix_appcompat_action_mode_title_button_cancel">@drawable/miuix_action_icon_cancel_dark</item>
+    <item type="drawable" name="miuix_appcompat_action_mode_title_button_confirm">@drawable/miuix_action_icon_immersion_confirm_dark</item>
+    <item type="drawable" name="miuix_appcompat_action_mode_title_button_delete">@drawable/miuix_action_icon_immersion_delete_dark</item>
+    <item type="drawable" name="miuix_appcompat_action_mode_title_button_deselect_all">@drawable/miuix_action_icon_deselect_all_dark</item>
+    <item type="drawable" name="miuix_appcompat_action_mode_title_button_select_all">@drawable/miuix_action_icon_select_all_dark</item>
+    <item type="drawable" name="miuix_appcompat_pairing_dialog_closable_icon">@drawable/miuix_appcompat_circle_closable_icon_dark</item>
+    <item type="drawable" name="miuix_appcompat_search_view_bg">@drawable/miuix_appcompat_search_view_bg_dark</item>
+    <item type="drawable" name="miuix_appcompat_window_bg">@drawable/miuix_appcompat_window_bg_dark</item>
+    <item type="drawable" name="miuix_popup_window_list_item_fg">@drawable/miuix_appcompat_list_item_fg_dropdown_popup_dark</item>
+    <item type="drawable" name="os_beta_logo">@drawable/os_beta_logo_dark</item>
+    <item type="drawable" name="os_mask">@color/miuix_default_color_mask_dark</item>
+    <item type="drawable" name="os_on_surface">@color/miuix_default_color_on_surface_dark</item>
+    <item type="drawable" name="os_surface_low">@color/miuix_default_color_surface_low_dark</item>
+    <item type="drawable" name="os_surface_medium">@color/miuix_default_color_surface_high_dark</item>
+    <item type="drawable" name="v15_xiaomi_logo">@drawable/v15_xiaomi_logo_dark</item>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@id/miuix_action_end_menu_group">
+        <item android:id="@id/download_current_rom" android:title="@string/menu_title_download_current_rom" />
+        <item android:id="@id/pick_rom_file" android:title="@string/menu_title_pick_rom_file" />
+        <item android:id="@id/check_update" android:title="@string/autosetmode" />
+        <item android:id="@id/recovery" android:title="@string/menu_title_recovery" />
+        <item android:id="@id/log" android:title="@string/menu_title_current_version_log" />
+        <item android:id="@id/report" android:title="@string/menu_title_report" />
+        <item android:id="@id/apex" android:title="@string/apex_icon_show_title" />
+        <item android:id="@id/more1" android:title="@string/menu_title_more" />
+    </group>
+</menu>

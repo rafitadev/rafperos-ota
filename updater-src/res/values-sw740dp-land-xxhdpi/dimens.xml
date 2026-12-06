@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="bottom_guide_line">0.78448</item>
+    <item type="dimen" name="card_top_guide_line">0.107728</item>
+    <item type="dimen" name="icon_container_bias">0.60655</item>
+    <dimen name="miui_black_text_logo_in_no_margin_top_15">360.0dip</dimen>
+    <dimen name="os_logo_back_viewpager_offset">99.0dip</dimen>
+    <item type="dimen" name="title_in_no_bias">0.38437</item>
+    <item type="dimen" name="top_guide_line">0.158878</item>
+    <item type="dimen" name="view_full_bias">0.88056</item>
+</resources>

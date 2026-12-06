@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">api.hyena.rommgr.miui.srv</domain>
+        <domain includeSubdomains="true">otastat.pt.xiaomi.com</domain>
+        <domain includeSubdomains="true">superota.d.miui.com</domain>
+        <domain includeSubdomains="true">file.update.miui.com</domain>
+        <domain includeSubdomains="true">bigota.d.miui.com</domain>
+        <domain includeSubdomains="true">cnbj1-inner-fds.api.xiaomi.net</domain>
+        <domain includeSubdomains="true">test-saluki.update.miui.com</domain>
+        <domain includeSubdomains="true">test-intl-saluki.update.miui.com</domain>
+        <domain includeSubdomains="true">preview-saluki.update.miui.com</domain>
+        <domain includeSubdomains="true">preview-intl-saluki.update.miui.com</domain>
+        <domain includeSubdomains="true">staging-saluki.update.miui.com</domain>
+        <domain includeSubdomains="true">staging-intl-saluki.update.miui.com</domain>
+        <domain includeSubdomains="true">hyena-dev.rommgr.miui.com</domain>
+    </domain-config>
+</network-security-config>

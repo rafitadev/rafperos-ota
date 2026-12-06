@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="bottom_guide_line">0.6731</item>
+    <dimen name="check_btn_margin_bottom">36.0dip</dimen>
+    <dimen name="demo_button_bottom">52.0dip</dimen>
+    <item type="dimen" name="demo_text_guide_line">0.4305</item>
+    <item type="dimen" name="demo_view_guide_line">0.8298</item>
+    <dimen name="focus_height">90.0dip</dimen>
+    <dimen name="focus_logo_height">30.0dip</dimen>
+    <dimen name="focus_logo_margin_left">16.0dip</dimen>
+    <dimen name="focus_logo_margin_top">18.0dip</dimen>
+    <dimen name="focus_logo_width">199.0dip</dimen>
+    <dimen name="focus_summary_margin_top">5.0dip</dimen>
+    <dimen name="focus_textsize">14.0dip</dimen>
+    <dimen name="mios_card_width">310.0dip</dimen>
+    <dimen name="mios_title_image_height">36.789978dip</dimen>
+    <dimen name="mios_title_image_width">260.0dip</dimen>
+    <dimen name="miui_black_text_logo_in_no_margin_top_15">447.10938dip</dimen>
+    <dimen name="text_size_13p3">14.0sp</dimen>
+    <item type="dimen" name="top_guide_line">0.2848</item>
+</resources>
